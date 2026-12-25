@@ -162,7 +162,7 @@ details{border-bottom:1px solid var(--rule);padding:12px 0}summary{cursor:pointe
 
 @media (max-width:900px){
  .menu{display:block}
- .top{padding:0 14px;gap:12px}.tools{gap:12px;font-size:.95rem}#print{display:none}
+ .top{padding:0 14px;gap:12px}.tools{gap:12px;font-size:.95rem}
  .shell{display:block}
  .side{display:none;position:fixed;z-index:9;top:60px;left:0;right:0;height:calc(100dvh - 60px);background:var(--paper);border:0}
  .side.open{display:block}
@@ -241,8 +241,8 @@ h1{font-size:clamp(2.5rem,6.5vw,4.3rem);line-height:1.04;font-weight:800}
 .cta.ghost{background:transparent;color:#fff;border-color:#ffffffb0}.cta.ghost:hover{background:#ffffff1f;border-color:#fff}
 .hero :focus-visible{outline-color:#fff}
 .screen{margin:0;background:#12141c;border-radius:12px;box-shadow:14px 14px 0 #f26a2e;font:400 .95rem/1.55 "AHM",ui-monospace,monospace;color:#eceef6}
-#hero-term{padding:22px 22px 8px;min-height:21em}
-#hero-term div{margin:0 0 12px;white-space:pre-wrap}
+
+
 #hero-term .you::before{content:"> ";color:#f6d743}
 #hero-term .ask{border:1px solid #f6d743;border-radius:6px;padding:8px 12px;color:#f6d743}
 #hero-term .agent{color:#b9c6ff}
@@ -250,29 +250,63 @@ h1{font-size:clamp(2.5rem,6.5vw,4.3rem);line-height:1.04;font-weight:800}
 .screen button{background:transparent;color:#eceef6;border:1px solid #555c74;border-radius:6px;padding:4px 12px;min-height:32px}
 .band{padding:72px 0}.band.tint{background:var(--tint)}
 .band h2{margin:0 0 12px}.sub{color:var(--soft);font-size:1.15rem;max-width:40em;margin:0 0 36px}
-.made{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
-.panel{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:22px;box-shadow:12px 12px 0 #f6d743}
-.moves{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);counter-reset:m}
-.moves li{counter-increment:m;border-top:6px solid;padding:16px 20px 0 0}
-.moves li:nth-child(1){border-color:#f26a2e}.moves li:nth-child(2){border-color:#f6d743}.moves li:nth-child(3){border-color:#17634a}.moves li:nth-child(4){border-color:#c9206f}
-.moves h3::before{content:counter(m) ". "}
-.moves p{color:var(--soft);line-height:1.5}
-.path{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}
-.path a{display:grid;grid-template-columns:56px minmax(0,18rem) minmax(0,1fr);gap:16px;align-items:center;padding:16px 8px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
-.path a:hover{background:var(--tint)}
-.path .n{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
-.path b{font-size:1.2rem}.path a>span:last-child{color:var(--soft)}
-.agents{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.agents li{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:20px;display:flex;flex-direction:column}
-.agents p{color:var(--soft);flex:1;line-height:1.5}
-.in.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px}
 .hero.end{padding:64px 0}.hero.end .in{display:block;text-align:center}.hero.end h2{margin:0 0 24px}.hero.end .ctas{justify-content:center}
-@media (max-width:960px){.hero .in,.made,.in.faq{grid-template-columns:minmax(0,1fr)}.moves,.agents{grid-template-columns:1fr 1fr;gap:20px}}
 @media (max-width:900px){.quick{display:none}}
-@media (max-width:600px){.hero{padding:40px 0 56px}.band{padding:48px 0}.moves,.agents{grid-template-columns:minmax(0,1fr)}.screen{box-shadow:8px 8px 0 #f26a2e}
-.path a{grid-template-columns:48px minmax(0,1fr);gap:2px 12px}.path .n{grid-row:span 2}#hero-term{min-height:28em;font-size:.875rem}}
-@media print{.hero{background:#fff;color:#000;padding:0}.hero .lede,.hero .assure{color:#000}.screen,.ctas,.quick{display:none}.hero .in,.made{display:block}}
-@media (max-width:420px){.top{gap:10px;padding:0 12px}#theme{display:none}.tools{gap:10px}}
+@media (max-width:600px){.hero{padding:40px 0 56px}.band{padding:48px 0}.screen{box-shadow:8px 8px 0 #f26a2e;font-size:.86rem}}
+@media print{.hero{background:#fff;color:#000;padding:0}.hero .lede,.hero .assure{color:#000}.screen,.quick{display:none}.hero .in{display:block}}
+/* header icons and menu */
+.icon{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;padding:0}
+.icon:hover,.icon[aria-expanded="true"]{background:#ffffff26}
+.icon svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.icon .dot{fill:#fff;stroke:none}
+.sun{display:none}:root[data-theme="dark"] .sun{display:inline}:root[data-theme="dark"] .moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sun{display:inline}:root:not([data-theme="light"]) .moon{display:none}}
+.tools{gap:4px}.quick{margin-right:14px}
+.dots{position:relative}
+.top .pop{position:absolute;right:0;top:50px;width:290px;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:6px;box-shadow:0 10px 28px #0a0f3040}
+.top .pop>*{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;padding:8px 12px;color:var(--ink);font-size:1rem;text-align:left;text-decoration:none;border:0;background:none;border-radius:6px;cursor:pointer;white-space:normal}
+.top .pop>*:hover{background:var(--tint)}.top .pop :focus-visible{outline-color:var(--link)}
+.pop input{width:20px;height:20px;accent-color:var(--link)}
+/* hero */
+.hero .in{align-items:center}
+.hero h1{font-size:clamp(2.5rem,5vw,3.9rem)}
+.hero .ctas{gap:20px 24px;align-items:flex-start}.ctas>div{flex:1 1 230px;max-width:320px}
+.ctas .cta{display:block;text-wrap:balance;text-align:center;padding:13px 16px;line-height:1.3}
+.ctas p{margin:8px 0 0;font-size:.95rem;line-height:1.45;color:#dfe3fc}
+.scene{margin:0;padding:12px 22px;border-bottom:1px solid #2e3344;font:700 1rem/1.4 "AH",system-ui,sans-serif;color:#fff}
+#hero-term{display:grid;padding:20px 22px 10px}
+.play{grid-area:1/1;visibility:hidden}.play.live{visibility:visible}
+.play:not(.live) *{visibility:hidden!important}
+.play>div{margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.play .off{visibility:hidden}
+.play .ask>span{display:block}.opts{margin-top:8px}.opts span{display:inline-block;border:1px solid #f6d74380;border-radius:5px;padding:1px 10px;margin:0 8px 4px 0}
+.opts .picked{background:#f6d743;color:#14161c;font-weight:700}
+.ctl{display:flex;gap:6px}.ctl button{min-width:44px;min-height:36px;display:grid;place-items:center}.ctl #hero-pause{min-width:84px}.ctl button:hover{background:#2a3045}
+.ctl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* reasons */
+.reasons{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px 72px;margin-top:32px}
+.reasons .lead{grid-row:span 2}
+.reasons .lead h3{font-size:1.75rem;margin-bottom:14px}.reasons .lead p:not(.fine){font-size:1.2rem}
+.reasons p{margin:0 0 10px;color:var(--soft)}
+.worries{display:grid;grid-template-columns:1fr 1fr;gap:36px 64px;margin:0}
+.worries dt{font-weight:800;font-size:1.3rem;line-height:1.3;margin-bottom:6px}.worries dd{margin:0;color:var(--soft)}
+/* paths */
+.paths{list-style:none;padding:0;margin:0;border-top:3px solid var(--ink)}
+.paths>li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.8fr);gap:12px 40px;padding:28px 0;border-bottom:1px solid var(--rule)}
+.paths h3{font-size:1.4rem}.paths p{margin:0;color:var(--soft)}.end-with b{display:block;margin-bottom:4px}
+.paths ul{list-style:none;padding:0;margin:0}.paths li li a{display:inline-block;padding:4px 0;font-weight:600}
+/* tools */
+.tools-list{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.tools-list>li{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:16px 32px;align-items:center;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:22px 24px}
+.who h3{font-size:1.3rem}.who p{margin:0;color:var(--soft)}
+.tools-list dl{display:grid;grid-template-columns:1.3fr 1.1fr .9fr;gap:12px 28px;margin:0}
+.tools-list dt{font-weight:700}.tools-list dd{margin:0;color:var(--soft);line-height:1.5}
+.tools-list>li>a{font-weight:700;border:2px solid var(--link);border-radius:8px;padding:9px 14px;text-decoration:none}
+.tools-list>li>a:hover{background:var(--tint)}
+.hero.end .lede{margin:0 auto 28px}
+@media (max-width:1000px){.hero .in{grid-template-columns:minmax(0,1fr)}.tools-list>li{grid-template-columns:minmax(0,1fr);align-items:start}.tools-list>li>a{justify-self:start}}
+@media (max-width:760px){.reasons,.worries,.tools-list dl,.paths>li{grid-template-columns:minmax(0,1fr)}.reasons,.worries{gap:28px}.ctas>div{max-width:none;flex-basis:100%}.hero.end .ctas>div{max-width:420px;margin:0 auto}}
+@media (max-width:420px){.top{gap:8px;padding:0 8px}#hero-term,.scene{padding-left:16px;padding-right:16px}.screen figcaption{flex-wrap:wrap;padding:8px 12px 10px 16px}.top .pop{width:min(290px,calc(100vw - 16px))}}
+@media print{.hero .ctas p{color:#000}.pop,.icon{display:none!important}}
 </style>
 </head>
 <body>
@@ -280,7 +314,11 @@ h1{font-size:clamp(2.5rem,6.5vw,4.3rem);line-height:1.04;font-weight:800}
 <header class="top">
 <button aria-controls="nav" aria-expanded="false" class="menu" id="menu" type="button">Índice</button>
 <a class="brand" href="#home">De cero a agente</a>
-<div class="tools"><nav aria-label="Principal" class="quick"><a href="#try">Lecciones</a><a href="#ideas-s">Ejemplos</a><a href="#stuck">Ayuda</a></nav><a href="index.html" hreflang="en" id="lang" lang="en">English</a><button class="plain" id="print" type="button">Imprimir</button><button class="plain" id="theme" type="button">Claro u oscuro</button></div>
+<div class="tools"><nav aria-label="Principal" class="quick"><a href="#try">Lecciones</a><a href="#ideas-s">Ejemplos</a><a href="#stuck">Ayuda</a></nav>
+<button aria-label="Cambiar entre claro y oscuro" class="icon" id="theme" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"></path><g class="sun"><circle cx="12" cy="12" r="4.200"></circle><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M18.700 5.300l-1.800 1.800M7.100 16.900l-1.800 1.800"></path></g></svg></button>
+<div class="dots"><button aria-controls="more-menu" aria-expanded="false" aria-label="Más opciones" class="icon" id="more-btn" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><g class="dot"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></g></svg></button>
+<div class="pop" hidden="" id="more-menu"><a href="index.html" hreflang="en" id="lang" lang="en">English</a><button id="print" type="button">Imprimir esta guía</button><label><input id="all" type="checkbox"/> <span>Mostrar todo en una sola página</span></label></div></div>
+</div>
 </header>
 <div class="shell">
 <nav aria-label="Índice" class="side" id="nav">
@@ -304,7 +342,6 @@ h1{font-size:clamp(2.5rem,6.5vw,4.3rem);line-height:1.04;font-weight:800}
 <p class="label">Tu ordenador</p>
 <div aria-label="Tu ordenador" class="seg" role="group"><button aria-pressed="true" id="mac" type="button">Mac</button><button aria-pressed="false" id="win" type="button">Windows</button></div>
 <label class="label" for="tool">Tu agente</label><select id="tool"><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="antigravity">Antigravity</option><option value="opencode">OpenCode</option></select>
-<label class="check"><input id="all" type="checkbox"/> <span>Mostrar todo en una sola página</span></label>
 </div>
 </nav>
 <main id="main" tabindex="-1">
@@ -312,45 +349,44 @@ h1{font-size:clamp(2.5rem,6.5vw,4.3rem);line-height:1.04;font-weight:800}
 <div class="hero"><div class="in">
 <div class="pitch">
 <h1 id="h-home">Haz trabajo de verdad con un agente de IA</h1>
-<p class="lede">Una guía gratuita para personas que no programan. Practica en esta página y luego instala el de verdad en tu Mac o PC con Windows.</p>
-<p class="ctas"><a class="cta" href="#try">Probar una sesión simulada</a><a class="cta ghost" href="#setup">Instalar el de verdad</a></p>
+<p class="lede">Un chatbot te da consejos. Un <b>agente de IA</b> hace la tarea: puede abrir tus archivos, montar la hoja de cálculo, escribir el documento o crear una pequeña app, mientras tú apruebas los pasos. Esta guía gratuita te enseña a usarlo, sin programar.</p>
+<div class="ctas"><div><a class="cta" href="#try">Soy nuevo: enséñame cómo funciona</a><p>Un chat de práctica de 2 minutos con un agente de mentira. Nada que instalar.</p></div><div><a class="cta ghost" href="#setup">Estoy listo: ayúdame a instalar uno</a><p>Paso a paso en Mac o Windows, con comandos que copias.</p></div></div>
 <p class="assure">Sin registro. Esta página no recoge nada.</p>
 </div>
-<figure class="screen"><div id="hero-term"></div><figcaption><span>Ilustración de una sesión</span><button id="hero-replay" type="button">Repetir</button></figcaption></figure>
+<figure aria-label="Ejemplos de lo que se le pide a un agente" class="screen"><p class="scene" id="scene"></p><div id="hero-term"></div><figcaption><span>Ilustración con datos inventados</span><span class="ctl"><button aria-label="Ejemplo anterior" id="hero-prev" type="button"><svg aria-hidden="true" viewbox="0 0 16 16"><path d="M10 3L5 8l5 5"></path></svg></button><button id="hero-pause" type="button"></button><button aria-label="Ejemplo siguiente" id="hero-next" type="button"><svg aria-hidden="true" viewbox="0 0 16 16"><path d="M6 3l5 5-5 5"></path></svg></button></span></figcaption></figure>
 </div></div>
 <div class="band"><div class="in">
-<h2>Una petición puede crear una herramienta que usas</h2>
-<p class="sub">Escribe lo que necesitas con palabras normales. Este es el tipo de cosa que recibes, funcionando aquí mismo.</p>
-<div class="made"><div><h3>Tú pides</h3><div id="hero-ask"></div><p><a href="#ideas-s">Ver más ejemplos</a></p></div>
-<div><h3>Recibes</h3><div class="demo panel" id="hero-demo"></div></div></div>
+<h2>Por qué aprenderlo ahora</h2>
+<div class="reasons">
+<div class="lead"><h3>El trabajo está cambiando, y esto se puede aprender</h3><p>Las empresas esperan que unas dos de cada cinco habilidades básicas necesiten actualizarse antes de 2032, y ponen la alfabetización en IA en lo más alto. Saber encargar una tarea a un agente, y comprobar lo que devuelve, es una forma práctica de estar al día.</p><p class="fine"><a href="https://www.weforum.org/publications/the-future-of-jobs-report-2027/3-skills-outlook">Foro Económico Mundial, Future of Jobs Report 2027 (en inglés)</a></p></div>
+<div><h3>Puedes crear cosas que antes no podías</h3><p>Un registro a la medida de tu equipo. Una calculadora para un problema peculiar. Un primer borrador a partir de tus notas. Tú lo describes; no necesitas saber cómo se construye.</p></div>
+<div><h3>Entenderás la IA usándola</h3><p>Probarla con tu propio trabajo te muestra lo que los titulares no pueden: en qué es buena, cuándo se inventa cosas y qué no le dejarías nunca.</p></div>
+</div>
 </div></div>
 <div class="band tint"><div class="in">
-<h2>Tú mandas</h2>
-<p class="sub">Cada tarea pasa por los mismos cuatro pasos.</p>
-<ol class="moves">
-<li><h3>Pide</h3><p>Di el objetivo y qué no debe cambiar.</p></li>
-<li><h3>Autoriza</h3><p>Pide permiso antes de cambiar cosas. Puedes decir que no.</p></li>
-<li><h3>Lee el plan</h3><p>Corrígelo antes de que pase nada.</p></li>
-<li><h3>Comprueba</h3><p>Compara el resultado con la fuente.</p></li>
-</ol>
+<h2>No tiene por qué ser estresante</h2>
+<p class="sub">La mayoría de las dudas al empezar tienen una respuesta sencilla.</p>
+<dl class="worries">
+<div><dt>«No soy de tecnología.»</dt><dd>Le escribes como a un compañero de trabajo. Los pocos comandos que necesitas están aquí para copiar.</dd></div>
+<div><dt>«¿Y si rompo algo?»</dt><dd>Empiezas en esta página, donde nada es real. Después trabajas con copias en una carpeta de práctica.</dd></div>
+<div><dt>«¿Y si hace algo que no quiero?»</dt><dd>La instalación te enseña a hacer que pregunte antes de cambiar archivos. Puedes decir que no o indicarle otra cosa.</dd></div>
+<div><dt>«¿Y si se equivoca?»</dt><dd>A veces lo hará. Practicarás a detectar errores para saber qué comprobar.</dd></div>
+</dl>
 </div></div>
 <div class="band"><div class="in">
-<h2>Del primer intento al primer proyecto</h2>
-<p class="sub">Sigue el orden o salta a lo que necesites. Tu progreso se guarda en tu navegador.</p>
-<ol class="path"><li><a href="#try"><span aria-hidden="true" class="n">0</span><b>Probar sin riesgo</b><span>Una sesión simulada dentro de la página.</span></a></li><li><a href="#setup"><span aria-hidden="true" class="n">1</span><b>Preparativos</b><span>Instala un agente con comandos que copias.</span></a></li><li><a href="#ideas-s"><span aria-hidden="true" class="n">2</span><b>Ver lo que es posible</b><span>Ejemplos para tomar prestados.</span></a></li><li><a href="#think"><span aria-hidden="true" class="n">3</span><b>Pensarlo bien</b><span>Entiende el problema antes de crear.</span></a></li><li><a href="#project"><span aria-hidden="true" class="n">4</span><b>Convertirlo en proyecto</b><span>Unos archivos para que nada se olvide.</span></a></li><li><a href="#skills"><span aria-hidden="true" class="n">5</span><b>Usar skills</b><span>Guarda lo que funcionó y reutilízalo.</span></a></li><li><a href="#tracks"><span aria-hidden="true" class="n">6</span><b>Crear algo</b><span>Una hoja de cálculo, un documento o una pequeña app.</span></a></li></ol>
+<h2>Cómo te ayuda esta página</h2>
+<p class="sub">Cinco caminos cortos. Síguelos en orden o abre el que necesites. Tu progreso se guarda en tu propio navegador.</p>
+<ol class="paths"><li><div><h3>Ganar confianza</h3><p>Primero ten una conversación simulada; luego instala un agente y envíale un primer mensaje.</p></div><div class="end-with"><b>Terminas con</b><p>Un agente funcionando y criterio para saber cuándo decir sí o no</p></div><ul><li><a href="#try">Probar sin riesgo</a></li><li><a href="#setup">Preparativos</a></li></ul></li><li><div><h3>Encontrar para qué te sirve</h3><p>Mira lo que otras personas delegan y luego piensa a fondo un problema tuyo antes de crear nada.</p></div><div class="end-with"><b>Terminas con</b><p>Una idea que merece la pena, descrita en dos frases</p></div><ul><li><a href="#ideas-s">Ver lo que es posible</a></li><li><a href="#think">Pensarlo bien</a></li></ul></li><li><div><h3>Hacer trabajo de verdad</h3><p>Saca respuestas de una hoja de cálculo, convierte notas en un documento de Word o crea una pequeña app para una tarea.</p></div><div class="end-with"><b>Terminas con</b><p>Algo terminado que has comprobado tú</p></div><ul><li><a href="#tracks">Crear algo</a></li><li><a href="#mistakes">Caza el error</a></li><li><a href="#packs">Paquetes iniciales</a></li></ul></li><li><div><h3>Convertirlo en costumbre</h3><p>Guarda un proyecto en una carpeta para que cualquier sesión lo retome, y guarda lo que funciona para no explicarlo dos veces.</p></div><div class="end-with"><b>Terminas con</b><p>Una carpeta de proyecto y tu primera skill reutilizable</p></div><ul><li><a href="#project">Convertirlo en proyecto</a></li><li><a href="#skills">Usar skills</a></li><li><a href="#weeks">Retos semanales</a></li></ul></li><li><div><h3>Nociones de terminal, si las quieres</h3><p>La terminal es la ventana de texto donde funcionan los agentes. Este camino es opcional: los pasos de instalación te dan todos los comandos necesarios.</p></div><div class="end-with"><b>Terminas con</b><p>Ocho comandos, practicados donde nada se rompe</p></div><ul><li><a href="#t-commands">Ocho comandos</a></li><li><a href="#t-practice">Terminal en el navegador</a></li></ul></li></ol>
 </div></div>
 <div class="band tint"><div class="in">
-<h2>Elige un agente para empezar</h2>
-<p class="sub">Lo que aprendes sirve para los cuatro.</p>
-<ul class="agents"><li><h3>Claude Code</h3><p>De pago: plan Claude Pro o superior.</p><a aria-label="Ver los pasos: Claude Code" data-pick="claude" href="#setup">Ver los pasos</a></li><li><h3>Codex</h3><p>De pago: ChatGPT Plus o superior.</p><a aria-label="Ver los pasos: Codex" data-pick="codex" href="#setup">Ver los pasos</a></li><li><h3>Antigravity</h3><p>Plan gratuito con límite semanal. Requiere cuenta de Google.</p><a aria-label="Ver los pasos: Antigravity" data-pick="antigravity" href="#setup">Ver los pasos</a></li><li><h3>OpenCode</h3><p>Tiene modelos gratuitos para empezar.</p><a aria-label="Ver los pasos: OpenCode" data-pick="opencode" href="#setup">Ver los pasos</a></li></ul>
-</div></div>
-<div class="band"><div class="in faq">
-<h2>Primeras preguntas</h2>
-<div><details><summary>¿Hace falta saber programar?</summary><p>No. Describes lo que quieres con palabras normales. Los pocos comandos que escribes ya vienen listos para copiar.</p></details><details><summary>¿Cuesta dinero?</summary><p>La guía es gratis. Algunos agentes requieren un plan de pago y otros tienen una opción gratuita con límites.</p></details><details><summary>¿Qué es una terminal?</summary><p>Una ventana donde escribes instrucciones a tu ordenador. Puedes practicar en una de mentira antes de abrir la tuya.</p></details><details><summary>¿Puede estropear mi ordenador?</summary><p>Un agente puede cambiar y borrar archivos, así que empieza en una carpeta de práctica con copias y lee cada petición de permiso.</p></details></div>
+<h2>Cuatro agentes y en qué destaca cada uno</h2>
+<p class="sub"><b>¿No lo tienes claro? Usa el que ya pagas.</b> Si no pagas ninguno, empieza con el plan gratuito de Antigravity. Lo que aprendes aquí sirve en los cuatro, así que puedes cambiar después.</p>
+<ul class="tools-list"><li><div class="who"><h3>Claude Code</h3><p>Anthropic</p></div><dl><div><dt>Conocido por</dt><dd>Trabajos largos de muchos pasos, y aprender cómo te gustan las cosas mediante instrucciones y skills.</dd></div><div><dt>Elígelo si</dt><dd>Ya pagas Claude, o quieres la herramienta que esta guía trata con más detalle.</dd></div><div><dt>Coste</dt><dd>De pago: plan Claude Pro o superior.</dd></div></dl><a aria-label="Instalar este: Claude Code" data-pick="claude" href="#setup">Instalar este</a></li><li><div class="who"><h3>Codex</h3><p>OpenAI</p></div><dl><div><dt>Conocido por</dt><dd>Trabajar dentro de una valla. Por defecto se limita a tu carpeta y sin acceso a internet.</dd></div><div><dt>Elígelo si</dt><dd>Ya pagas ChatGPT Plus o superior.</dd></div><div><dt>Coste</dt><dd>De pago: ChatGPT Plus o superior.</dd></div></dl><a aria-label="Instalar este: Codex" data-pick="codex" href="#setup">Instalar este</a></li><li><div class="who"><h3>Antigravity</h3><p>Google</p></div><dl><div><dt>Conocido por</dt><dd>Empezar gratis y probar páginas web en Chrome por ti.</dd></div><div><dt>Elígelo si</dt><dd>No pagas ninguno y tienes cuenta de Google.</dd></div><div><dt>Coste</dt><dd>Plan gratuito con límite semanal. Requiere cuenta de Google.</dd></div></dl><a aria-label="Instalar este: Antigravity" data-pick="antigravity" href="#setup">Instalar este</a></li><li><div class="who"><h3>OpenCode</h3><p>Código abierto</p></div><dl><div><dt>Conocido por</dt><dd>Elección. Funciona con modelos de IA de muchas empresas y con algunos que corren en tu propio ordenador.</dd></div><div><dt>Elígelo si</dt><dd>Te gusta trastear. Puede cambiar archivos sin preguntar, así que empieza en su modo Plan.</dd></div><div><dt>Coste</dt><dd>Tiene modelos gratuitos para empezar.</dd></div></dl><a aria-label="Instalar este: OpenCode" data-pick="opencode" href="#setup">Instalar este</a></li></ul>
 </div></div>
 <div class="hero end"><div class="in">
 <h2>Empieza donde nada puede salir mal</h2>
-<p class="ctas"><a class="cta" href="#try">Probar una sesión simulada</a><a class="cta ghost" href="#stuck">Me he atascado</a></p>
+<p class="lede">El chat de práctica funciona dentro de esta página. Sin IA, sin archivos reales y sin cuenta.</p>
+<div class="ctas"><div><a class="cta" href="#try">Soy nuevo: enséñame cómo funciona</a><p>Un chat de práctica de 2 minutos con un agente de mentira. Nada que instalar.</p></div><div><a class="cta ghost" href="#setup">Estoy listo: ayúdame a instalar uno</a><p>Paso a paso en Mac o Windows, con comandos que copias.</p></div></div>
 </div></div>
 </section>
 <section aria-labelledby="h-try" data-step="0" id="try">
@@ -630,7 +666,12 @@ setTool(store.get("z2a-tool","claude"),false);
 setOS(store.get("z2a-os",/Win/i.test(navigator.platform||"")?"win":"mac"),false);
 var th=store.get("z2a-theme",null);if(th)root.setAttribute("data-theme",th);
 $("#theme").onclick=function(){var c=root.getAttribute("data-theme"),d=c?c==="dark":matchMedia("(prefers-color-scheme:dark)").matches,n=d?"light":"dark";root.setAttribute("data-theme",n);store.set("z2a-theme",n)};
-$("#print").onclick=function(){window.print()};
+$("#print").onclick=function(){pop(false);window.print()};
+function pop(on){$("#more-menu").hidden=!on;$("#more-btn").setAttribute("aria-expanded",on)}
+$("#more-btn").onclick=function(){pop($("#more-menu").hidden)};
+document.addEventListener("click",function(e){if(!e.target.closest(".dots"))pop(false)});
+document.addEventListener("focusin",function(e){if(!e.target.closest(".dots"))pop(false)});
+addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("#more-menu").hidden){pop(false);$("#more-btn").focus()}});
 var wasOpen=[];
 addEventListener("beforeprint",function(){wasOpen=$$("main details:not([open])");wasOpen.forEach(function(d){d.open=true})});
 addEventListener("afterprint",function(){wasOpen.forEach(function(d){d.open=false})});
@@ -659,7 +700,7 @@ addEventListener("keydown",function(e){if(e.key==="Escape"&&$("#nav").classList.
 $("#nav").addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.hash===location.hash)menu(false)});
 $(".skip").onclick=function(e){e.preventDefault();$("#main").focus()};
 addEventListener("hashchange",function(){var id=idFromHash();if(id)show(id);else if(!location.hash)show("home")});
-$("#all").onchange=function(){root.classList.toggle("all",this.checked);show(current);if(!this.checked)scrollTo(0,0)};
+$("#all").onchange=function(){root.classList.toggle("all",this.checked);pop(false);show(current);if(!this.checked)scrollTo(0,0)};
 
 /* progress */
 var done=store.get("z2a-done2",{});
@@ -978,22 +1019,72 @@ G.forEach(function(g,i){var c=g[4],tags=h("p",{class:"tags"});GT[i].forEach(func
 
 
 /* landing page */
-demos.split($("#hero-demo"));
-$("#hero-ask").appendChild(cmd(L(G[0][3])));
 $$("[data-pick]").forEach(function(a){a.addEventListener("click",function(){setTool(a.getAttribute("data-pick"),true)})});
-(function(){var box=$("#hero-term"),timers=[];
- var lines=[["you",["Where did our money go last month? Don’t change the file.","¿En qué se fue el dinero el mes pasado? No cambies el archivo."]],["ask",["May I read spending.csv?  Yes / No","¿Puedo leer spending.csv?  Sí / No"]],["you",["Yes","Sí"]],["agent",["Mostly rent, then groceries. One gym payment appears twice. Want to see it?","Sobre todo alquiler y luego supermercado. Un pago del gimnasio aparece dos veces. ¿Quieres verlo?"]],["you",["Yes, show me both rows.","Sí, enséñame las dos filas."]],["agent",["2026-10-09  Gym  $40.00\n2026-10-09  Gym  $40.00","2026-10-09  Gym  $40.00\n2026-10-09  Gym  $40.00"]]];
- var els=lines.map(function(l){var d=h("div",{class:l[0],text:L(l[1])});box.appendChild(d);return d});
- function all(){timers.forEach(clearTimeout);timers=[];els.forEach(function(d,i){d.style.visibility="";d.textContent=L(lines[i][1])})}
- function play(){all();if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  els.forEach(function(d){d.style.visibility="hidden"});var at=300;
-  els.forEach(function(d,i){var text=L(lines[i][1]);
-   timers.push(setTimeout(function(){d.style.visibility=""},at));
-   if(i===0){for(var c=1;c<=text.length;c++)(function(c){timers.push(setTimeout(function(){d.textContent=text.slice(0,c)},at+c*28))})(c);d.textContent="\u00a0";at+=text.length*28}
-   at+=750})}
- $("#hero-replay").onclick=play;addEventListener("beforeprint",all);
- if(!location.hash||location.hash==="#home")play();
+(function(){
+ var Y=["Yes","Sí"],N=["No","No"];
+ /* ask lines: [ "ask", question, options, picked index ] */
+ var SC=[
+ {t:["Question a spreadsheet","Preguntar a una hoja de cálculo"],l:[
+  ["you",["Which regions missed their Q3 target in sales.xlsx? Don’t change the file.","¿Qué regiones no llegaron al objetivo del T3 en ventas.xlsx? No cambies el archivo."]],
+  ["ask",["May I read sales.xlsx?","¿Puedo leer ventas.xlsx?"],[Y,N],0],
+  ["agent",["Two of five missed:\nNorth  $412k of $450k\nWest   $388k of $400k","Dos de cinco no llegaron:\nNorte  $412k de $450k\nOeste  $388k de $400k"]],
+  ["you",["Which cells did that come from?","¿De qué celdas sale eso?"]],
+  ["agent",["Sheet “Q3”, columns C and D, rows 4 and 7.","Hoja «T3», columnas C y D, filas 4 y 7."]]]},
+ {t:["Turn notes into a Word document","Convertir notas en un documento de Word"],l:[
+  ["you",["Turn my meeting notes into a one-page Word summary with owners and dates.","Convierte mis notas de la reunión en un resumen de una página en Word, con responsables y fechas."]],
+  ["agent",["Two action items have no owner. What should I do with them?","Dos tareas no tienen responsable. ¿Qué hago con ellas?"]],
+  ["ask",["Choose one","Elige una"],[["Guess from context","Deducirlo"],["List as open questions","Dejarlas como preguntas"]],1],
+  ["agent",["Saved summary.docx: 6 decisions, 4 action items, 2 open questions.","Guardado resumen.docx: 6 decisiones, 4 tareas, 2 preguntas abiertas."]]]},
+ {t:["Find themes in client interviews","Encontrar temas en entrevistas"],l:[
+  ["you",["Group these 14 interview notes into themes for Monday’s client meeting.","Agrupa estas 14 notas de entrevistas por temas para la reunión del lunes con el cliente."]],
+  ["ask",["Plan: find themes, count mentions, pull two quotes each. Go ahead?","Plan: buscar temas, contar menciones y sacar dos citas de cada uno. ¿Sigo?"],[Y,["Change the plan","Cambiar el plan"]],1],
+  ["you",["Leave people’s names out of the quotes.","Quita los nombres de las citas."]],
+  ["agent",["Done, no names:\n1. Slow approvals (9 of 14)\n2. Too many tools (7)\n3. Unclear roles (5)","Hecho, sin nombres:\n1. Aprobaciones lentas (9 de 14)\n2. Demasiadas herramientas (7)\n3. Roles poco claros (5)"]]]},
+ {t:["Draft a weekly status report","Redactar un informe semanal"],l:[
+  ["you",["Draft this week’s status report from tracker.xlsx, in the same format as last week’s.","Redacta el informe de esta semana con seguimiento.xlsx, con el formato de la semana pasada."]],
+  ["agent",["Draft saved. Three milestones are on track and one slipped by a week.","Borrador guardado. Tres hitos van bien y uno se retrasó una semana."]],
+  ["ask",["May I email it to the team?","¿Puedo enviarlo por correo al equipo?"],[Y,N],1],
+  ["agent",["Not sent. It is in status-draft.docx for you to review.","No enviado. Está en borrador-informe.docx para que lo revises."]]]},
+ {t:["Build a small app","Crear una pequeña app"],l:[
+  ["you",["Make me a page that adds up my hours by client. It should work offline.","Hazme una página que sume mis horas por cliente. Debe funcionar sin conexión."]],
+  ["ask",["May I create hours.html?","¿Puedo crear horas.html?"],[Y,N],0],
+  ["agent",["Ready. Open hours.html in your browser to try it.","Lista. Abre horas.html en el navegador para probarla."]],
+  ["you",["Let me round to the nearest quarter hour.","Déjame redondear al cuarto de hora."]],
+  ["agent",["Added. 2h 10m now counts as 2.25 hours.","Añadido. 2 h 10 min ahora cuenta como 2,25 horas."]]]},
+ {t:["Understand a long contract","Entender un contrato largo"],l:[
+  ["you",["What does this 38-page contract commit us to? Give the page for each point.","¿A qué nos compromete este contrato de 38 páginas? Indica la página de cada punto."]],
+  ["ask",["May I read contract.pdf?","¿Puedo leer contrato.pdf?"],[Y,N],0],
+  ["agent",["Four commitments. The two to watch:\nRenews itself unless you give 60 days’ notice (p. 12)\nLate fee of 1.5% a month (p. 19)","Cuatro compromisos. Los dos que vigilar:\nSe renueva solo salvo aviso con 60 días (p. 12)\nRecargo del 1,5% al mes por demora (p. 19)"]],
+  ["agent",["Page 27 is ambiguous. Ask a lawyer about that one.","La página 27 es ambigua. Consúltala con un abogado."]]]}];
+ var box=$("#hero-term"),title=$("#scene"),pause=$("#hero-pause"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ var cur=0,step=0,timer=null,playing=!still,seen=true;
+ var views=SC.map(function(s){var v=h("div",{class:"play"});s.l.forEach(function(l){var d=h("div",{class:l[0]});
+   if(l[0]==="ask"){d.appendChild(h("span",{text:L(l[1])}));var o=h("span",{class:"opts"});l[2].forEach(function(x){o.appendChild(h("span",{text:L(x)}))});d.appendChild(o)}
+   else{d.appendChild(h("span",{class:"on"}));d.appendChild(h("span",{class:"off",text:L(l[1])}))}
+   v.appendChild(d)});box.appendChild(v);return v});
+ function fill(d,l,n){if(l[0]==="ask")return;var x=L(l[1]);d.firstChild.textContent=x.slice(0,n);d.lastChild.textContent=x.slice(n)}
+ function pick(d,l,on){d.lastChild.children[l[3]].className=on?"picked":""}
+ function wait(f,ms){clearTimeout(timer);timer=setTimeout(f,ms)}
+ function open(i,full){clearTimeout(timer);cur=(i+SC.length)%SC.length;step=0;
+  views.forEach(function(v,k){v.classList.toggle("live",k===cur);v.setAttribute("aria-hidden",k!==cur)});
+  title.textContent=L(SC[cur].t);
+  SC[cur].l.forEach(function(l,k){var d=views[cur].children[k];d.style.visibility=full?"":"hidden";fill(d,l,1e4);if(l[0]==="ask")pick(d,l,full)})}
+ function run(){if(!playing||!seen)return;var ls=SC[cur].l;
+  if(step>=ls.length){wait(function(){open(cur+1);run()},3600);return}
+  var l=ls[step],d=views[cur].children[step];d.style.visibility="";
+  if(l[0]==="you"){var n=0,x=L(l[1]);fill(d,l,0);(function type(){if(!playing||!seen){fill(d,l,1e4);step++;return}n+=2;fill(d,l,n);if(n<x.length)wait(type,34);else{step++;wait(run,600)}})()}
+  else if(l[0]==="ask")wait(function(){pick(d,l,true);step++;wait(run,900)},1300);
+  else{step++;wait(run,Math.min(2600,700+L(l[1]).length*18))}}
+ function label(){pause.textContent=playing?L(["Pause","Pausar"]):L(["Play","Reanudar"])}
+ function go(n){if(playing){open(cur+n);run()}else open(cur+n,true)}
+ pause.onclick=function(){playing=!playing;label();if(playing){if(step>=SC[cur].l.length||step===0)open(cur+(step?1:0));run()}else clearTimeout(timer),SC[cur].l[step]&&SC[cur].l[step][0]==="you"&&fill(views[cur].children[step],SC[cur].l[step],1e4)};
+ $("#hero-prev").onclick=function(){go(-1)};$("#hero-next").onclick=function(){go(1)};
+ function vis(on){if(on===seen)return;seen=on;if(on)run();else clearTimeout(timer)}
+ if("IntersectionObserver" in window)new IntersectionObserver(function(e){vis(e[e.length-1].isIntersecting&&!document.hidden)}).observe(box);
+ document.addEventListener("visibilitychange",function(){vis(!document.hidden&&!$("#home").hidden)});
+ label();open(0,still);run();
 })();
+
 /* search and filter */
 var gal=$("#gallery"),pick="all",q=h("input",{type:"search",id:"find",placeholder:L(["Try “money”, “photos” or “school”","Prueba «dinero», «fotos» u «ortografía»"])}),chips=h("div",{class:"filter",role:"group","aria-label":L(["Show examples for","Ver ejemplos para"])}),none=h("p",{class:"fine","aria-live":"polite"});
 function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
