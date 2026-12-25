@@ -201,6 +201,25 @@ h1{font-size:clamp(2.5rem,6.5vw,4.3rem);line-height:1.04;font-weight:800}
 .demo .pair{display:flex;justify-content:center;gap:10px}.demo .pair button{min-width:64px;font-size:1.2rem}
 @media (max-width:760px){.gallery{grid-template-columns:1fr}}
 @media print{.demo,.card details:first-of-type{display:none}}
+.finder label{display:block;font-weight:700;margin:8px 0 6px}
+.finder input{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:10px;padding:12px 16px}
+.finder .filter{margin:10px 0 0}
+.card[hidden]{display:none}
+.card .tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px}
+.card .tags span{font-size:.8rem;border:1px solid var(--rule);border-radius:99px;padding:1px 9px}
+.ask-text{color:var(--soft)}
+.looks{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0 20px;align-items:start}
+.look{border:1px solid var(--rule);border-radius:12px;background:var(--card);padding:14px 16px}
+.look h4{margin:12px 0 4px;font-size:1.05rem;font-weight:800}.look p{margin:0 0 10px;color:var(--soft);line-height:1.45}
+.look details{border:0;padding:10px 0 0}
+.swatch{border-radius:8px;padding:14px 16px;height:104px;overflow:hidden}
+.swatch b{display:block;font-size:2rem;line-height:1.1}.swatch i{display:block;height:7px;margin-top:8px;border-radius:2px;background:currentColor;opacity:.55;width:80%}.swatch i+i{width:55%}
+.news .swatch{background:#f2efe6;color:#16150f}.news .swatch b{font-family:Georgia,"Times New Roman",serif;border-bottom:3px double currentColor}
+.chalk .swatch{background:#22443a;color:#f1efe4}.chalk .swatch i+i{background:#f4b6c2;opacity:1}
+.bold .swatch{background:#f6d743;color:#14161c}.bold .swatch i{height:16px;opacity:1;background:#c9206f}.bold .swatch i+i{background:#1f35b5}
+.calm .swatch{background:#fff;color:#000;border:2px solid #000}.calm .swatch b{font-size:2.6rem}.calm .swatch i+i{display:none}
+@media (max-width:760px){.looks{grid-template-columns:1fr}}
+@media print{.finder,.looks button,.card button{display:none}}
 </style>
 </head>
 <body>
@@ -844,10 +863,35 @@ var G=[
 [null,["A family week at a glance","La semana familiar de un vistazo"],["Classes, shifts and pickups in one grid.","Clases, turnos y recogidas en una sola cuadrícula."],["Turn these schedules into a one-page weekly timetable I can print, one colour per person.","Convierte estos horarios en un calendario semanal de una página para imprimir, con un color por persona."],["#17634a","#f4f1e8","r 30 30 46 60;r 84 70 46 80;r 138 30 46 40;r 192 90 46 60;r 246 50 46 70"]],
 [null,["Where the money went","En qué se fue el dinero"],["A year of bank exports as one chart.","Un año de movimientos en un solo gráfico."],["Read these bank exports, group them into categories, ask about unclear ones, and chart the totals by month.","Lee estos movimientos, agrúpalos por categorías, pregunta por los dudosos y haz un gráfico de los totales por mes."],["#f6d743","#14161c","r 40 100 34 50;r 92 70 34 80;r 144 112 34 38;r 196 40 34 110;r 248 84 34 66"]],
 [null,["A document you can question","Un documento al que preguntar"],["Deadlines and fees pulled out, with page numbers.","Plazos y cargos, con número de página."],["Explain what this document requires of me, with deadlines and fees, and give the page for each.","Explica qué me exige este documento, con plazos y cargos, e indica la página de cada uno."],["#5b3fb8","#f1ecff","r 90 22 140 136;r 112 48 96 12 o;r 112 74 96 12 o;r 112 100 64 12 o"]]];
-G.forEach(function(g){var c=g[4],card=h("article",{class:"card"},art(c[0],c[1],c[2]),h("div",{class:"body"},h("h4",{text:L(g[1])}),h("p",{text:L(g[2])})));
+var TAGS=[["home",["At home","En casa"]],["work",["At work","En el trabajo"]],["fun",["For fun","Por diversión"]]];
+var GT=[["home","fun"],["home","work"],["home","fun"],["home","work"],["home"],["home","work"]];
+G.forEach(function(g,i){var c=g[4],tags=h("p",{class:"tags"});GT[i].forEach(function(k){TAGS.forEach(function(t){if(t[0]===k)tags.appendChild(h("span",{text:L(t[1])}))})});
+ var card=h("article",{class:"card","data-t":GT[i].join(" ")},art(c[0],c[1],c[2]),h("div",{class:"body"},h("h4",{text:L(g[1])}),h("p",{text:L(g[2])}),tags));
  var body=card.lastChild;
- if(g[0]){var d=h("details",null,h("summary",{text:L(["Try it","Probar"])})),box=h("div",{class:"demo"});d.appendChild(box);demos[g[0]](box);body.appendChild(d)}
- var p=h("details",null,h("summary",{text:L(["How to ask for it","Cómo pedirlo"])}));p.appendChild(cmd(L(g[3])));body.appendChild(p);$("#gallery").appendChild(card)});
+ var cb=h("button",{type:"button",class:"btn",text:L(["Copy the request","Copiar la petición"])});cb.onclick=function(){copy(L(g[3]),cb);setTimeout(function(){cb.textContent=L(["Copy the request","Copiar la petición"])},1600)};body.appendChild(cb);
+ if(g[0]){var d=h("details",null,h("summary",{text:L(["Try it here","Probar aquí"])})),box=h("div",{class:"demo"});d.appendChild(box);demos[g[0]](box);body.appendChild(d)}
+ var p=h("details",null,h("summary",{text:L(["Read the request","Leer la petición"])}),h("p",{class:"ask-text",text:L(g[3])}));body.appendChild(p);$("#gallery").appendChild(card)});
+
+/* search and filter */
+var gal=$("#gallery"),pick="all",q=h("input",{type:"search",id:"find",placeholder:L(["Try “money”, “photos” or “school”","Prueba «dinero», «fotos» u «ortografía»"])}),chips=h("div",{class:"filter",role:"group","aria-label":L(["Show examples for","Ver ejemplos para"])}),none=h("p",{class:"fine","aria-live":"polite"});
+function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function apply(){var w=norm(q.value.trim()),n=0;[].forEach.call(gal.children,function(c){var on=(pick==="all"||c.getAttribute("data-t").indexOf(pick)>-1)&&norm(c.textContent).indexOf(w)>-1;c.hidden=!on;if(on)n++});none.textContent=n?"":L(["No example matches that. Try another word, or just ask your agent.","Ningún ejemplo coincide. Prueba otra palabra o pregúntaselo a tu agente."])}
+[["all",["All","Todo"]]].concat(TAGS).forEach(function(t){var b=h("button",{type:"button",text:L(t[1]),"aria-pressed":t[0]==="all"});b.onclick=function(){pick=t[0];[].forEach.call(chips.children,function(x){x.setAttribute("aria-pressed",x===b)});apply()};chips.appendChild(b)});
+q.oninput=apply;
+gal.parentNode.insertBefore(h("div",{class:"finder"},h("label",{for:"find",text:L(["Find an example","Busca un ejemplo"])}),q,chips),gal);
+gal.parentNode.insertBefore(none,gal.nextSibling);
+
+/* pick a look */
+var LOOKS=[
+["news",["Newspaper","Periódico"],["Headlines and columns. Good for reports.","Titulares y columnas. Para informes."],["Style it like a printed newspaper: serif headlines, thin rules between columns, black on off-white.","Dale aspecto de periódico impreso: titulares con serifa, líneas finas entre columnas, negro sobre blanco roto."]],
+["chalk",["Chalkboard","Pizarra"],["Friendly and hand-drawn. Good for family and class.","Cercano y dibujado. Para familia y clase."],["Style it like a chalkboard: dark green background, chalk-white text, a few soft pastel accents.","Dale aspecto de pizarra: fondo verde oscuro, texto color tiza y algunos toques pastel suaves."]],
+["bold",["Big and bright","Grande y vivo"],["Large buttons and strong colour. Good for games.","Botones grandes y color intenso. Para juegos."],["Make it big and bright: very large buttons, flat blocks of strong colour, short labels.","Hazlo grande y vivo: botones muy grandes, bloques de color intenso y etiquetas cortas."]],
+["calm",["Calm large print","Letra grande y calma"],["Easy on the eyes. Good for any age.","Cómodo de leer. Para cualquier edad."],["Keep it calm and easy to read: large text, high contrast, one thing per screen, no animation.","Que sea tranquilo y fácil de leer: letra grande, mucho contraste, una cosa por pantalla y sin animaciones."]]];
+var looks=h("div",{class:"looks"});
+LOOKS.forEach(function(k){var b=h("button",{type:"button",class:"btn alt",text:L(["Copy this line","Copiar esta frase"])});b.onclick=function(){copy(L(k[3]),b);setTimeout(function(){b.textContent=L(["Copy this line","Copiar esta frase"])},1600)};
+ looks.appendChild(h("div",{class:"look "+k[0]},h("div",{class:"swatch","aria-hidden":"true"},h("b",{text:"Aa"}),h("i"),h("i")),h("h4",{text:L(k[1])}),h("p",{text:L(k[2])}),b,h("details",null,h("summary",{text:L(["Read the line","Leer la frase"])}),h("p",{class:"ask-text",text:L(k[3])}))))});
+var after=none.nextSibling;
+[h("h3",{text:L(["Give it a look","Dale un estilo"])}),h("p",{text:L(["You do not need design words. Pick a look and add its line to the end of your request.","No necesitas saber de diseño. Elige un estilo y añade su frase al final de tu petición."])}),looks].forEach(function(e){gal.parentNode.insertBefore(e,after)});
 })();
 
 progress();show(idFromHash()||"home");booted=true;setTimeout(function(){var b=booted;booted=false;show(current);booted=b},0);
