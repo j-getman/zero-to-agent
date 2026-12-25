@@ -15,3 +15,6 @@ A friendly, interactive beginner guide to getting real work done with AI agents,
 Apps, plans, free limits and install commands change often. Recheck them against each maker's page, then update the "Last checked" date in the footer. Install commands are in step 1 of the page; the practice sites and command list sit at the top of the script in `index.html`.
 
 The fonts (Atkinson Hyperlegible, SIL Open Font License) are built into the page, so it looks the same offline.
+
+## Privacy
+The page has no analytics, cookies, accounts or external scripts, and it sends nothing anywhere. Progress and settings are saved only in the reader's own browser. The web host may keep its usual server logs, and the sites linked from the page have their own policies.
