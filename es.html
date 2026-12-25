@@ -224,7 +224,7 @@ h1{font-size:clamp(2.5rem,6.5vw,4.3rem);line-height:1.04;font-weight:800}
 /* landing */
 .quick{display:flex;gap:18px}.quick a{text-decoration:none;font-weight:600}
 .landing .shell{display:block;max-width:none}
-.landing .side{display:none}.landing .side.open{display:block}
+.landing .side,.landing .menu{display:none}.landing .side.open{display:block}
 .landing main{max-width:none;padding:0;margin:0}
 .landing .pager{display:none}
 .landing main>footer{max-width:1128px;margin:0 auto;padding:24px}
@@ -307,6 +307,43 @@ h1{font-size:clamp(2.5rem,6.5vw,4.3rem);line-height:1.04;font-weight:800}
 @media (max-width:760px){.reasons,.worries,.tools-list dl,.paths>li{grid-template-columns:minmax(0,1fr)}.reasons,.worries{gap:28px}.ctas>div{max-width:none;flex-basis:100%}.hero.end .ctas>div{max-width:420px;margin:0 auto}}
 @media (max-width:420px){.top{gap:8px;padding:0 8px}#hero-term,.scene{padding-left:16px;padding-right:16px}.screen figcaption{flex-wrap:wrap;padding:8px 12px 10px 16px}.top .pop{width:min(290px,calc(100vw - 16px))}}
 @media print{.hero .ctas p{color:#000}.pop,.icon{display:none!important}}
+
+/* two paths */
+.tabs2{display:flex;align-self:stretch;margin-left:24px}
+.top .tabs2 a{display:flex;align-items:center;padding:0 20px;font-weight:700;font-size:1.05rem;text-decoration:none;border-bottom:4px solid transparent;border-top:4px solid transparent}
+.top .tabs2 a:hover{background:#ffffff1f}.top .tabs2 a[aria-current]{background:#ffffff26;border-bottom-color:#f6d743}
+.side ul a.done::after{content:"✓";float:right;color:var(--yes);font-weight:800}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 72px}
+.way{border-top:8px solid #f6d743;padding-top:22px;display:flex;flex-direction:column}.way+.way{border-color:#f26a2e}
+#home .way h3{font-size:1.9rem}.way p{color:var(--soft);font-size:1.1rem}.way ul,.way ol{padding-left:1.3em;margin:0 0 26px;flex:1}.way li{margin-bottom:8px}.way li a{font-weight:600}
+.cta.dark{background:var(--blue);border-color:var(--blue);color:#fff;align-self:flex-start}.cta.dark:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.hub{display:grid;grid-template-columns:1fr 1fr;gap:12px 48px}.hub .wide{grid-column:1/-1;background:var(--tint);border-radius:12px;padding:6px 26px 18px}
+.hub h3{margin:1.3em 0 .5em}.hub ul{list-style:none;padding:0}.hub li{margin-bottom:10px}.hub li a{font-weight:700}.hub li span{display:block;color:var(--soft);font-size:.98rem;line-height:1.4}
+.cols{columns:2;column-gap:40px;padding-left:1.4em}.cols li{break-inside:avoid}
+.pick{background:var(--tint);border-radius:14px;padding:22px 24px;margin:20px 0 32px}.pick h3{margin:0 0 12px}.pick .big+h3{margin-top:26px}.pick .fine{margin:14px 0 0}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.big button{text-align:left;background:var(--card);border:2px solid var(--rule);border-radius:10px;padding:14px 16px 14px 48px;position:relative;line-height:1.4}
+.big button::before{content:"";position:absolute;left:16px;top:17px;width:18px;height:18px;border:2px solid var(--soft);border-radius:50%}
+.big button[aria-pressed="true"]{border-color:var(--link)}.big button[aria-pressed="true"]::before{border:6px solid var(--link)}
+.big button:hover{border-color:var(--link)}.big b{display:block;font-size:1.15rem}.big span{color:var(--soft);font-size:.95rem}
+#showing{font-size:1.5rem;margin-top:0}
+.os-switch{display:flex;align-items:center;gap:8px;margin:14px 0 8px}.os-switch button{border:1px solid var(--soft);background:var(--card);border-radius:8px;padding:6px 14px;min-height:40px}.os-switch button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.guide{min-height:13rem;max-height:24rem;overflow:auto;white-space:pre-wrap}
+.step-bar{display:flex;gap:16px;align-items:center;justify-content:space-between;margin:12px 0}.step-bar .step-note{margin:0;font-weight:600}.step-bar .btn{flex:none}
+.con th[scope=row]{width:58%}.con code{font-weight:600}
+.choices button[aria-pressed="true"]{border-color:var(--link);border-width:2px}
+.pground .sh-log{height:20rem}
+.pground .you{color:#fff;margin-top:10px}.pground .bot{color:#b9c6ff}
+.slash{border-top:1px solid #3a4058;margin-top:8px;padding-top:6px}.slash button{display:flex;gap:14px;width:100%;text-align:left;background:transparent;border:0;border-radius:5px;padding:6px 8px;color:var(--type-ink)}.slash button:hover,.slash button:focus-visible{background:#2a3042}.slash code{min-width:9.5em;color:#f6d743}
+.keys{display:flex;gap:8px;align-items:center;margin:10px 0 18px}.keys button{border:1px solid var(--soft);border-bottom-width:3px;background:var(--card);border-radius:6px;padding:5px 12px;min-height:38px;font-size:.95rem}
+.sug button{text-align:left;border-radius:10px}
+@media (max-width:900px){.top{height:auto;flex-wrap:wrap;padding-top:6px;gap:0 12px}.tabs2{order:5;width:calc(100% + 28px);margin:4px -14px 0}.top .tabs2 a{flex:1;justify-content:center;height:46px;font-size:1rem!important;border-top:0;background:#0000001f}.side{top:102px;height:calc(100dvh - 102px)}html{scroll-padding-top:116px}}
+@media (max-width:760px){.two,.hub,.big{grid-template-columns:minmax(0,1fr)}.two{gap:48px}.cols{columns:1}.pick{padding:18px 16px}.step-bar{flex-direction:column;align-items:stretch}.slash code{min-width:7.5em}.hub .wide{padding:4px 18px 12px}}
+@media (max-width:420px){.tabs2{width:calc(100% + 16px);margin:4px -8px 0}}
+@media print{.tabs2,.pick,.os-switch,.keys,.sug,#playbox,.step-bar{display:none!important}}
+.big button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
+.big button::before{box-sizing:border-box;width:22px;height:22px;top:15px;left:14px}.big button[aria-pressed="true"]::before{border-width:7px}
+.pground input::placeholder{color:var(--type-dim);opacity:1}
 </style>
 </head>
 <body>
@@ -314,33 +351,44 @@ h1{font-size:clamp(2.5rem,6.5vw,4.3rem);line-height:1.04;font-weight:800}
 <header class="top">
 <button aria-controls="nav" aria-expanded="false" class="menu" id="menu" type="button">Índice</button>
 <a class="brand" href="#home">De cero a agente</a>
-<div class="tools"><nav aria-label="Principal" class="quick"><a href="#try">Lecciones</a><a href="#ideas-s">Ejemplos</a><a href="#stuck">Ayuda</a></nav>
-<button aria-label="Cambiar entre claro y oscuro" class="icon" id="theme" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"></path><g class="sun"><circle cx="12" cy="12" r="4.200"></circle><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M18.700 5.300l-1.800 1.800M7.100 16.900l-1.800 1.800"></path></g></svg></button>
+<nav aria-label="Principal" class="tabs2"><a data-tab="learn" href="#learn">Aprender</a><a data-tab="setup" href="#setup">Instalar</a></nav>
+<div class="tools"><button aria-label="Cambiar entre claro y oscuro" class="icon" id="theme" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"></path><g class="sun"><circle cx="12" cy="12" r="4.200"></circle><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M18.700 5.300l-1.800 1.800M7.100 16.900l-1.800 1.800"></path></g></svg></button>
 <div class="dots"><button aria-controls="more-menu" aria-expanded="false" aria-label="Más opciones" class="icon" id="more-btn" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><g class="dot"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></g></svg></button>
-<div class="pop" hidden="" id="more-menu"><a href="index.html" hreflang="en" id="lang" lang="en">English</a><button id="print" type="button">Imprimir esta guía</button><label><input id="all" type="checkbox"/> <span>Mostrar todo en una sola página</span></label></div></div>
+<div class="pop" hidden="" id="more-menu"><a href="index.html" hreflang="en" id="lang" lang="en">English</a><a href="#stuck">Me he atascado</a><button id="print" type="button">Imprimir esta guía</button><label><input id="all" type="checkbox"/> <span>Mostrar todo en una sola página</span></label></div></div>
 </div>
 </header>
 <div class="shell">
 <nav aria-label="Índice" class="side" id="nav">
 <p aria-live="polite" class="count" id="count"></p>
 <div aria-hidden="true" class="meter"><i id="meter"></i></div>
-<p class="group">Aprender</p>
+<div data-path="learn">
+<ul><li><a href="#learn">Todo en Aprender</a></li></ul>
+<p class="group">Empieza aquí</p>
+<ul><li><a href="#try">Probar sin riesgo</a></li><li><a href="#ideas-s">Ver lo que es posible</a></li><li><a href="#ask">Cómo pedir</a></li><li><a href="#think">Pensarlo bien</a></li></ul>
+<p class="group">Lecciones</p>
+<ul><li><a href="#l-commands">Comandos de barra</a></li><li><a href="#l-permissions">Decir sí y no</a></li><li><a href="#l-plan">Planificar antes de actuar</a></li><li><a href="#l-memory">Darle memoria</a></li><li><a href="#l-session">Cuidar una conversación</a></li><li><a href="#l-undo">Volver atrás</a></li><li><a href="#l-skills">Enseñarle una skill</a></li><li><a href="#l-connect">Conectar tus apps</a></li><li><a href="#l-helpers">Ayudantes y comprobaciones</a></li></ul>
+<p class="group">Practicar</p>
+<ul><li><a href="#play">Zona de práctica</a></li><li><a href="#mistakes">Caza el error</a></li><li><a href="#t-commands">Nociones de terminal</a></li><li><a href="#t-practice">Sitios gratuitos externos</a></li></ul>
+<p class="group">Consultar</p>
+<ul><li><a href="#cmdref">Buscador de comandos</a></li><li><a href="#words">Palabras que verás</a></li></ul>
+</div>
+<div data-path="setup" hidden="">
+<p class="group">Instalar</p>
 <ol class="spine">
-<li><a data-n="0" href="#try">Probar sin riesgo</a></li>
-<li><a data-n="1" href="#setup">Preparativos</a></li>
-<li><a data-n="2" href="#ideas-s">Ver lo que es posible</a></li>
-<li><a data-n="3" href="#think">Pensarlo bien</a></li>
+<li><a data-n="1" href="#setup">Instala tu agente</a></li>
+<li><a data-n="2" href="#undo">Deshacer y recuperar</a></li>
+<li><a data-n="3" href="#tracks">Crear algo</a></li>
 <li><a data-n="4" href="#project">Convertirlo en proyecto</a></li>
 <li><a data-n="5" href="#skills">Usar skills</a></li>
-<li><a data-n="6" href="#tracks">Crear algo</a></li>
 </ol>
-<p class="group">Practicar</p>
-<ul><li><a href="#mistakes">Caza el error</a></li><li><a href="#undo">Deshacer y recuperar</a></li><li><a href="#packs">Paquetes iniciales</a></li><li><a href="#weeks">Retos semanales</a></li><li><a href="#t-practice">Terminal en el navegador</a></li><li><a href="#t-commands">Ocho comandos</a></li></ul>
+<p class="group">Para seguir</p>
+<ul><li><a href="#packs">Paquetes iniciales</a></li><li><a href="#weeks">Retos semanales</a></li></ul>
 <p class="group">Ayuda</p>
-<ul><li><a href="#stuck">Me he atascado</a></li><li><a href="#ask">Cómo pedir</a></li><li><a href="#more">Seguridad</a></li><li><a href="#words">Palabras que verás</a></li></ul>
+<ul><li><a href="#stuck">Me he atascado</a></li><li><a href="#more">Seguridad</a></li></ul>
+</div>
 <div class="settings">
 <p class="label">Tu ordenador</p>
-<div aria-label="Tu ordenador" class="seg" role="group"><button aria-pressed="true" id="mac" type="button">Mac</button><button aria-pressed="false" id="win" type="button">Windows</button></div>
+<div aria-label="Tu ordenador" class="seg" role="group"><button data-os-btn="mac" type="button">Mac</button><button data-os-btn="win" type="button">Windows</button></div>
 <label class="label" for="tool">Tu agente</label><select id="tool"><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="antigravity">Antigravity</option><option value="opencode">OpenCode</option></select>
 </div>
 </nav>
@@ -375,8 +423,9 @@ h1{font-size:clamp(2.5rem,6.5vw,4.3rem);line-height:1.04;font-weight:800}
 </div></div>
 <div class="band"><div class="in">
 <h2>Cómo te ayuda esta página</h2>
-<p class="sub">Cinco caminos cortos. Síguelos en orden o abre el que necesites. Tu progreso se guarda en tu propio navegador.</p>
-<ol class="paths"><li><div><h3>Ganar confianza</h3><p>Primero ten una conversación simulada; luego instala un agente y envíale un primer mensaje.</p></div><div class="end-with"><b>Terminas con</b><p>Un agente funcionando y criterio para saber cuándo decir sí o no</p></div><ul><li><a href="#try">Probar sin riesgo</a></li><li><a href="#setup">Preparativos</a></li></ul></li><li><div><h3>Encontrar para qué te sirve</h3><p>Mira lo que otras personas delegan y luego piensa a fondo un problema tuyo antes de crear nada.</p></div><div class="end-with"><b>Terminas con</b><p>Una idea que merece la pena, descrita en dos frases</p></div><ul><li><a href="#ideas-s">Ver lo que es posible</a></li><li><a href="#think">Pensarlo bien</a></li></ul></li><li><div><h3>Hacer trabajo de verdad</h3><p>Saca respuestas de una hoja de cálculo, convierte notas en un documento de Word o crea una pequeña app para una tarea.</p></div><div class="end-with"><b>Terminas con</b><p>Algo terminado que has comprobado tú</p></div><ul><li><a href="#tracks">Crear algo</a></li><li><a href="#mistakes">Caza el error</a></li><li><a href="#packs">Paquetes iniciales</a></li></ul></li><li><div><h3>Convertirlo en costumbre</h3><p>Guarda un proyecto en una carpeta para que cualquier sesión lo retome, y guarda lo que funciona para no explicarlo dos veces.</p></div><div class="end-with"><b>Terminas con</b><p>Una carpeta de proyecto y tu primera skill reutilizable</p></div><ul><li><a href="#project">Convertirlo en proyecto</a></li><li><a href="#skills">Usar skills</a></li><li><a href="#weeks">Retos semanales</a></li></ul></li><li><div><h3>Nociones de terminal, si las quieres</h3><p>La terminal es la ventana de texto donde funcionan los agentes. Este camino es opcional: los pasos de instalación te dan todos los comandos necesarios.</p></div><div class="end-with"><b>Terminas con</b><p>Ocho comandos, practicados donde nada se rompe</p></div><ul><li><a href="#t-commands">Ocho comandos</a></li><li><a href="#t-practice">Terminal en el navegador</a></li></ul></li></ol>
+<p class="sub">Hay dos caminos. Empieza por Aprender si esto es nuevo para ti, o ve directo a Instalar. Tu progreso se guarda en tu propio navegador.</p>
+<div class="two"><div class="way"><h3>Aprender</h3><p>Gana confianza antes de instalar nada. Todo ocurre en el navegador, y puedes cambiar los ejemplos entre los cuatro agentes.</p><ul><li><a href="#try">Prueba una sesión simulada</a></li><li><a href="#ideas-s">Mira lo que otras personas delegan</a></li><li><a href="#l-commands">Nueve lecciones cortas, cada una con preguntas</a></li><li><a href="#play">Una zona de práctica donde escribir lo que quieras</a></li><li><a href="#t-commands">Nociones de terminal, si las quieres</a></li><li><a href="#t-practice">Sitios gratuitos de práctica en la web</a></li></ul><a class="cta dark" href="#learn">Abrir Aprender</a></div>
+<div class="way"><h3>Instalar</h3><p>Pasa de no tener nada instalado a tu primer proyecto real. Elige tu ordenador y tu agente y verás solo los pasos que necesitas.</p><ol><li><a href="#setup">Instala tu agente en un Mac o PC con Windows</a></li><li><a href="#undo">Prepara una forma de deshacer errores</a></li><li><a href="#tracks">Crea algo: una hoja de cálculo, un documento o una app</a></li><li><a href="#project">Conviértelo en un proyecto que pueda retomar</a></li><li><a href="#skills">Guarda lo que funciona como skill</a></li></ol><a class="cta dark" href="#setup">Abrir Instalar</a></div></div>
 </div></div>
 <div class="band tint"><div class="in">
 <h2>Cuatro agentes y en qué destaca cada uno</h2>
@@ -389,40 +438,53 @@ h1{font-size:clamp(2.5rem,6.5vw,4.3rem);line-height:1.04;font-weight:800}
 <div class="ctas"><div><a class="cta" href="#try">Soy nuevo: enséñame cómo funciona</a><p>Un chat de práctica de 2 minutos con un agente de mentira. Nada que instalar.</p></div><div><a class="cta ghost" href="#setup">Estoy listo: ayúdame a instalar uno</a><p>Paso a paso en Mac o Windows, con comandos que copias.</p></div></div>
 </div></div>
 </section>
-<section aria-labelledby="h-try" data-step="0" id="try">
+<section aria-labelledby="h-learn" id="learn">
+<h2 id="h-learn">Aprender</h2>
+<p>Nada de esto requiere instalar ni crear una cuenta. Empieza por arriba o elige lo que te llame la atención.</p>
+<div class="hub">
+<div><h3>Si es nuevo para ti</h3><ul><li><a href="#try">Probar sin riesgo</a><span>Una sesión simulada de dos minutos</span></li><li><a href="#ideas-s">Ver lo que es posible</a><span>Ejemplos, tres de ellos funcionando aquí mismo</span></li><li><a href="#ask">Cómo pedir</a><span>Qué decir para obtener un buen resultado</span></li><li><a href="#think">Pensarlo bien</a><span>Entiende el problema antes de crear</span></li></ul></div>
+<div><h3>Practica con las manos</h3><ul><li><a href="#play">Zona de práctica</a><span>Un agente de mentira al que escribir lo que quieras</span></li><li><a href="#mistakes">Caza el error</a><span>Encuentra los errores en dos respuestas muy seguras</span></li><li><a href="#t-commands">Nociones de terminal</a><span>Ocho comandos y un ordenador de mentira</span></li></ul></div>
+<div class="wide"><h3>Nueve lecciones cortas</h3><p>Cada una tiene una explicación breve, un ejemplo guiado y dos preguntas. Elige tu agente y los comandos cambian.</p><ol class="cols"><li><a href="#l-commands">Comandos de barra</a></li><li><a href="#l-permissions">Decir sí y no</a></li><li><a href="#l-plan">Planificar antes de actuar</a></li><li><a href="#l-memory">Darle memoria</a></li><li><a href="#l-session">Cuidar una conversación</a></li><li><a href="#l-undo">Volver atrás</a></li><li><a href="#l-skills">Enseñarle una skill</a></li><li><a href="#l-connect">Conectar tus apps</a></li><li><a href="#l-helpers">Ayudantes y comprobaciones</a></li></ol></div>
+<div><h3>Consultar</h3><ul><li><a href="#cmdref">Buscador de comandos</a><span>Qué escribir en cada agente</span></li><li><a href="#words">Palabras que verás</a><span>Significados sencillos</span></li></ul></div>
+<div><h3>En otros sitios</h3><ul><li><a href="https://webterm.app">WebTerm</a><span>Una terminal de práctica con misiones (en inglés)</span></li><li><a href="https://claude.nagdy.me/">Learn Claude Code</a><span>Un curso más profundo con un simulador de Claude Code (en inglés)</span></li><li><a href="#t-practice">Los siete sitios gratuitos</a><span>Con lo que cuesta y pide cada uno</span></li></ul></div>
+</div>
+<p class="fine">Los temas de las lecciones se basan en <a href="https://github.com/luongnv89/claude-howto">claude-howto</a>, de luongnv89 (licencia MIT). El formato de lecciones y zona de práctica se inspira en <a href="https://claude.nagdy.me/">claude.nagdy.me</a>. Los textos y el código de esta página son propios.</p>
+</section>
+<section aria-labelledby="h-try" id="try">
 <h2 id="h-try">Probar sin riesgo</h2>
 <p>Esto es una <b>sesión simulada</b>. No hay ninguna IA funcionando ni existen archivos, así que nada puede salir mal. Harás las cuatro cosas que importan: pedir, dar permiso, leer el plan y comprobar el resultado.</p>
 <div id="sim"></div>
+<div class="mark"><button data-mark="try" type="button"></button><span>Terminado cuando hayas completado una sesión.</span></div>
 </section>
-<section aria-labelledby="h-setup" data-step="1" id="setup">
-<h2 id="h-setup">1. Preparativos</h2>
-<p>Usarás un agente en la <b>terminal</b>, una ventana donde se escribe. Solo necesitas unos pocos comandos, y todos están listos para copiar. Elige Mac o Windows en el menú.</p>
-<p class="fine">¿Nunca has visto una terminal? <a href="#t-practice">Practica antes en el navegador</a>.</p>
-<table class="apps"><thead><tr><th>Agente</th><th>Coste en la terminal</th></tr></thead><tbody>
-<tr><th scope="row">Claude Code</th><td>De pago: plan Claude Pro o superior.</td></tr>
-<tr><th scope="row">Codex</th><td>De pago: ChatGPT Plus o superior. OpenAI no incluye la versión de terminal en las cuentas gratuitas.</td></tr>
-<tr><th scope="row">Antigravity</th><td>Plan individual gratuito con límite semanal. Requiere cuenta de Google.</td></tr>
-<tr><th scope="row">OpenCode</th><td>Tiene modelos gratuitos para empezar.</td></tr></tbody></table>
-<p><b>Elige el tuyo.</b> Si ya pagas Claude, elige Claude Code. Si lo quieres gratis, elige Antigravity. El resto de la página se adapta.</p><div aria-label="Tu agente" class="filter" role="group"><button data-tool-btn="claude" type="button">Claude Code</button><button data-tool-btn="codex" type="button">Codex</button><button data-tool-btn="antigravity" type="button">Antigravity</button><button data-tool-btn="opencode" type="button">OpenCode</button></div><div class="only" data-t="claude"><div class="os-mac"><ol class="do"><li>Abre <b>Terminal</b>: pulsa Comando y Espacio, escribe <b>terminal</b> y pulsa Retorno.</li><li>Instálalo. Copia esto, pégalo con Comando y V y pulsa Retorno:<div class="cmd"><code>curl -fsSL https://claude.ai/install.sh | bash</code><button data-copy="curl -fsSL https://claude.ai/install.sh | bash" type="button">Copiar</button></div></li><li>Cuando termine, cierra esa ventana y abre otra.</li><li>Crea una carpeta de práctica y entra en ella, una línea cada vez:<div class="cmd"><code>mkdir practice</code><button data-copy="mkdir practice" type="button">Copiar</button></div><div class="cmd"><code>cd practice</code><button data-copy="cd practice" type="button">Copiar</button></div></li><li>Inícialo:<div class="cmd"><code>claude</code><button data-copy="claude" type="button">Copiar</button></div><p>Sigue las indicaciones para iniciar sesión en el navegador. Si el ordenador dice que no encuentra <code>claude</code>, escribe <code>~/.local/bin/claude</code>.</p></li><li>Pide permiso antes de cambiar cosas. Si abajo en la ventana pone <b>accept edits</b> o <b>auto</b>, pulsa Mayús y Tab hasta que desaparezca.</li></ol></div><div class="os-win"><ol class="do"><li>Abre <b>PowerShell</b>: pulsa la tecla Windows, escribe <b>powershell</b> y pulsa Intro.</li><li>Instálalo. Copia esto, pégalo con Ctrl y V y pulsa Intro:<div class="cmd"><code>irm https://claude.ai/install.ps1 | iex</code><button data-copy="irm https://claude.ai/install.ps1 | iex" type="button">Copiar</button></div></li><li>Cuando termine, cierra esa ventana y abre otra.</li><li>Crea una carpeta de práctica y entra en ella, una línea cada vez:<div class="cmd"><code>mkdir practice</code><button data-copy="mkdir practice" type="button">Copiar</button></div><div class="cmd"><code>cd practice</code><button data-copy="cd practice" type="button">Copiar</button></div></li><li>Inícialo:<div class="cmd"><code>claude</code><button data-copy="claude" type="button">Copiar</button></div><p>Sigue las indicaciones para iniciar sesión en el navegador.</p></li><li>Pide permiso antes de cambiar cosas. Si abajo en la ventana pone <b>accept edits</b> o <b>auto</b>, pulsa Mayús y Tab hasta que desaparezca.</li></ol></div><p class="fine">Compara el comando con la <a href="https://code.claude.com/docs/en/setup">página de instalación de Anthropic</a> antes de ejecutarlo.</p></div><div class="only" data-t="codex"><div class="os-mac"><ol class="do"><li>Abre <b>Terminal</b>: pulsa Comando y Espacio, escribe <b>terminal</b> y pulsa Retorno.</li><li>Instálalo. Copia esto, pégalo con Comando y V y pulsa Retorno:<div class="cmd"><code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code><button data-copy="curl -fsSL https://chatgpt.com/codex/install.sh | sh" type="button">Copiar</button></div></li><li>Cuando termine, cierra esa ventana y abre otra.</li><li>Crea una carpeta de práctica y entra en ella, una línea cada vez:<div class="cmd"><code>mkdir practice</code><button data-copy="mkdir practice" type="button">Copiar</button></div><div class="cmd"><code>cd practice</code><button data-copy="cd practice" type="button">Copiar</button></div></li><li>Inícialo:<div class="cmd"><code>codex</code><button data-copy="codex" type="button">Copiar</button></div><p>Elige iniciar sesión con ChatGPT y sigue lo que indique el navegador.</p></li><li>Escribe <code>/permissions</code> y elige la opción que te pregunta antes de hacer cambios.</li></ol></div><div class="os-win"><ol class="do"><li>Abre <b>PowerShell</b>: pulsa la tecla Windows, escribe <b>powershell</b> y pulsa Intro.</li><li>Instálalo. Copia esto, pégalo con Ctrl y V y pulsa Intro:<div class="cmd"><code>powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"</code><button data-copy='powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"' type="button">Copiar</button></div></li><li>Cuando termine, cierra esa ventana y abre otra.</li><li>Crea una carpeta de práctica y entra en ella, una línea cada vez:<div class="cmd"><code>mkdir practice</code><button data-copy="mkdir practice" type="button">Copiar</button></div><div class="cmd"><code>cd practice</code><button data-copy="cd practice" type="button">Copiar</button></div></li><li>Inícialo:<div class="cmd"><code>codex</code><button data-copy="codex" type="button">Copiar</button></div><p>Elige iniciar sesión con ChatGPT y sigue lo que indique el navegador.</p></li><li>Escribe <code>/permissions</code> y elige la opción que te pregunta antes de hacer cambios.</li></ol></div><p class="fine">Compara el comando con la <a href="https://github.com/openai/codex">página de Codex de OpenAI</a> antes de ejecutarlo.</p></div><div class="only" data-t="antigravity"><div class="os-mac"><ol class="do"><li>Abre <b>Terminal</b>: pulsa Comando y Espacio, escribe <b>terminal</b> y pulsa Retorno.</li><li>Instálalo. Copia esto, pégalo con Comando y V y pulsa Retorno:<div class="cmd"><code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code><button data-copy="curl -fsSL https://antigravity.google/cli/install.sh | bash" type="button">Copiar</button></div></li><li>Cuando termine, cierra esa ventana y abre otra.</li><li>Crea una carpeta de práctica y entra en ella, una línea cada vez:<div class="cmd"><code>mkdir practice</code><button data-copy="mkdir practice" type="button">Copiar</button></div><div class="cmd"><code>cd practice</code><button data-copy="cd practice" type="button">Copiar</button></div></li><li>Inícialo:<div class="cmd"><code>agy</code><button data-copy="agy" type="button">Copiar</button></div><p>Inicia sesión con tu cuenta de Google en el navegador. Si el ordenador dice que no encuentra <code>agy</code>, escribe <code>~/.local/bin/agy</code>.</p></li><li>Cuando pida hacer algo, lee la petición antes de aceptar.</li></ol></div><div class="os-win"><ol class="do"><li>Abre <b>PowerShell</b>: pulsa la tecla Windows, escribe <b>powershell</b> y pulsa Intro.</li><li>Instálalo. Copia esto, pégalo con Ctrl y V y pulsa Intro:<div class="cmd"><code>irm https://antigravity.google/cli/install.ps1 | iex</code><button data-copy="irm https://antigravity.google/cli/install.ps1 | iex" type="button">Copiar</button></div></li><li>Cuando termine, cierra esa ventana y abre otra.</li><li>Crea una carpeta de práctica y entra en ella, una línea cada vez:<div class="cmd"><code>mkdir practice</code><button data-copy="mkdir practice" type="button">Copiar</button></div><div class="cmd"><code>cd practice</code><button data-copy="cd practice" type="button">Copiar</button></div></li><li>Inícialo:<div class="cmd"><code>agy</code><button data-copy="agy" type="button">Copiar</button></div><p>Inicia sesión con tu cuenta de Google en el navegador.</p></li><li>Cuando pida hacer algo, lee la petición antes de aceptar.</li></ol></div><p class="fine">Compara el comando con la <a href="https://antigravity.google/docs/cli-install">página de instalación de Google</a> antes de ejecutarlo.</p></div><div class="only" data-t="opencode"><div class="os-mac"><ol class="do"><li>Abre <b>Terminal</b>: pulsa Comando y Espacio, escribe <b>terminal</b> y pulsa Retorno.</li><li>Instálalo. Copia esto, pégalo con Comando y V y pulsa Retorno:<div class="cmd"><code>curl -fsSL https://opencode.ai/v2/install | bash</code><button data-copy="curl -fsSL https://opencode.ai/v2/install | bash" type="button">Copiar</button></div></li><li>Cuando termine, cierra esa ventana y abre otra.</li><li>Crea una carpeta de práctica y entra en ella, una línea cada vez:<div class="cmd"><code>mkdir practice</code><button data-copy="mkdir practice" type="button">Copiar</button></div><div class="cmd"><code>cd practice</code><button data-copy="cd practice" type="button">Copiar</button></div></li><li>Inícialo:<div class="cmd"><code>opencode</code><button data-copy="opencode" type="button">Copiar</button></div><p>Escribe <code>/models</code> y elige uno marcado como gratuito (free).</p></li><li>Pulsa Tab para pasar a <b>Plan</b>, que mira sin editar archivos, en tu primera sesión.</li></ol></div><div class="os-win"><ol class="do"><li>Abre el <b>Símbolo del sistema</b>: pulsa la tecla Windows, escribe <b>símbolo del sistema</b> y pulsa Intro.</li><li>Instala <b>Node.js</b> (versión LTS) desde <a href="https://nodejs.org/">nodejs.org</a> con las opciones por defecto. OpenCode en Windows lo necesita.</li><li>Instálalo. Copia esto, pégalo con Ctrl y V y pulsa Intro:<div class="cmd"><code>npm install -g @opencode/cli</code><button data-copy="npm install -g @opencode/cli" type="button">Copiar</button></div></li><li>Cuando termine, cierra esa ventana y abre otra.</li><li>Crea una carpeta de práctica y entra en ella, una línea cada vez:<div class="cmd"><code>mkdir practice</code><button data-copy="mkdir practice" type="button">Copiar</button></div><div class="cmd"><code>cd practice</code><button data-copy="cd practice" type="button">Copiar</button></div></li><li>Inícialo:<div class="cmd"><code>opencode</code><button data-copy="opencode" type="button">Copiar</button></div><p>Escribe <code>/models</code> y elige uno marcado como gratuito (free).</p></li><li>Pulsa Tab para pasar a <b>Plan</b>, que mira sin editar archivos, en tu primera sesión.</li></ol></div><p class="fine">Compara el comando con la <a href="https://opencode.ai/download">página de descarga de OpenCode</a> antes de ejecutarlo.</p></div><p>Ahora envía un primer mensaje:</p><div class="cmd"><code>¿En qué me puedes ayudar en esta carpeta? Dame cinco ejemplos.</code><button data-copy="¿En qué me puedes ayudar en esta carpeta? Dame cinco ejemplos." type="button">Copiar</button></div><div class="note"><p><b>Un comando de instalación descarga un programa y lo ejecuta.</b> Pégalo solo si viene de la página del propio fabricante, nunca de un mensaje o un comentario.</p></div><h3>Cómo se ve</h3><div data-replay="start"></div><h3>Tres cosas que te sacan de un apuro</h3>
+<section aria-labelledby="h-setup" id="setup">
+<h2 id="h-setup">1. Instala tu agente</h2>
+<p>Usarás un agente en la <b>terminal</b>, una ventana donde se escribe. Responde a dos preguntas y verás solo tus pasos.</p>
+<div class="pick"><h3 id="q-os">¿Qué ordenador usas?</h3>
+<div aria-labelledby="q-os" class="big" role="group"><button data-os-btn="mac" type="button"><b>Mac</b><span>Logotipo de Apple en la tapa o la pantalla</span></button><button data-os-btn="win" type="button"><b>PC con Windows</b><span>Dell, HP, Lenovo, Surface y la mayoría de los demás</span></button></div>
+<h3 id="q-tool">¿Qué agente quieres?</h3>
+<div aria-labelledby="q-tool" class="big" role="group"><button data-tool-btn="claude" type="button"><b>Claude Code</b><span>De pago: plan Claude Pro o superior.</span></button><button data-tool-btn="codex" type="button"><b>Codex</b><span>De pago: ChatGPT Plus o superior.</span></button><button data-tool-btn="antigravity" type="button"><b>Antigravity</b><span>Plan gratuito con límite semanal. Requiere cuenta de Google.</span></button><button data-tool-btn="opencode" type="button"><b>OpenCode</b><span>Tiene modelos gratuitos para empezar.</span></button></div>
+<p class="fine">¿No lo tienes claro? Usa el que ya pagas. Si no pagas ninguno, elige Antigravity.</p></div>
+<h3 aria-live="polite" id="showing">Tus pasos</h3>
+<p class="fine">¿Nunca has visto una terminal? <a href="#t-commands">Practica antes en el navegador</a>.</p><div class="only" data-t="claude"><div class="os-mac"><ol class="do"><li>Abre <b>Terminal</b>: pulsa Comando y Espacio, escribe <b>terminal</b> y pulsa Retorno.</li><li>Instálalo. Copia esto, pégalo con Comando y V y pulsa Retorno:<div class="cmd"><code>curl -fsSL https://claude.ai/install.sh | bash</code><button data-copy="curl -fsSL https://claude.ai/install.sh | bash" type="button">Copiar</button></div></li><li>Cuando termine, cierra esa ventana y abre otra.</li><li>Crea una carpeta de práctica y entra en ella, una línea cada vez:<div class="cmd"><code>mkdir practice</code><button data-copy="mkdir practice" type="button">Copiar</button></div><div class="cmd"><code>cd practice</code><button data-copy="cd practice" type="button">Copiar</button></div></li><li>Inícialo:<div class="cmd"><code>claude</code><button data-copy="claude" type="button">Copiar</button></div><p>Sigue las indicaciones para iniciar sesión en el navegador. Si el ordenador dice que no encuentra <code>claude</code>, escribe <code>~/.local/bin/claude</code>.</p></li><li>Pide permiso antes de cambiar cosas. Si abajo en la ventana pone <b>accept edits</b> o <b>auto</b>, pulsa Mayús y Tab hasta que desaparezca.</li></ol></div><div class="os-win"><ol class="do"><li>Abre <b>PowerShell</b>: pulsa la tecla Windows, escribe <b>powershell</b> y pulsa Intro.</li><li>Instálalo. Copia esto, pégalo con Ctrl y V y pulsa Intro:<div class="cmd"><code>irm https://claude.ai/install.ps1 | iex</code><button data-copy="irm https://claude.ai/install.ps1 | iex" type="button">Copiar</button></div></li><li>Cuando termine, cierra esa ventana y abre otra.</li><li>Crea una carpeta de práctica y entra en ella, una línea cada vez:<div class="cmd"><code>mkdir practice</code><button data-copy="mkdir practice" type="button">Copiar</button></div><div class="cmd"><code>cd practice</code><button data-copy="cd practice" type="button">Copiar</button></div></li><li>Inícialo:<div class="cmd"><code>claude</code><button data-copy="claude" type="button">Copiar</button></div><p>Sigue las indicaciones para iniciar sesión en el navegador.</p></li><li>Pide permiso antes de cambiar cosas. Si abajo en la ventana pone <b>accept edits</b> o <b>auto</b>, pulsa Mayús y Tab hasta que desaparezca.</li></ol></div><p class="fine">Compara el comando con la <a href="https://code.claude.com/docs/en/setup">página de instalación de Anthropic</a> antes de ejecutarlo.</p></div><div class="only" data-t="codex"><div class="os-mac"><ol class="do"><li>Abre <b>Terminal</b>: pulsa Comando y Espacio, escribe <b>terminal</b> y pulsa Retorno.</li><li>Instálalo. Copia esto, pégalo con Comando y V y pulsa Retorno:<div class="cmd"><code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code><button data-copy="curl -fsSL https://chatgpt.com/codex/install.sh | sh" type="button">Copiar</button></div></li><li>Cuando termine, cierra esa ventana y abre otra.</li><li>Crea una carpeta de práctica y entra en ella, una línea cada vez:<div class="cmd"><code>mkdir practice</code><button data-copy="mkdir practice" type="button">Copiar</button></div><div class="cmd"><code>cd practice</code><button data-copy="cd practice" type="button">Copiar</button></div></li><li>Inícialo:<div class="cmd"><code>codex</code><button data-copy="codex" type="button">Copiar</button></div><p>Elige iniciar sesión con ChatGPT y sigue lo que indique el navegador.</p></li><li>Escribe <code>/permissions</code> y elige la opción que te pregunta antes de hacer cambios.</li></ol></div><div class="os-win"><ol class="do"><li>Abre <b>PowerShell</b>: pulsa la tecla Windows, escribe <b>powershell</b> y pulsa Intro.</li><li>Instálalo. Copia esto, pégalo con Ctrl y V y pulsa Intro:<div class="cmd"><code>powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"</code><button data-copy='powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"' type="button">Copiar</button></div></li><li>Cuando termine, cierra esa ventana y abre otra.</li><li>Crea una carpeta de práctica y entra en ella, una línea cada vez:<div class="cmd"><code>mkdir practice</code><button data-copy="mkdir practice" type="button">Copiar</button></div><div class="cmd"><code>cd practice</code><button data-copy="cd practice" type="button">Copiar</button></div></li><li>Inícialo:<div class="cmd"><code>codex</code><button data-copy="codex" type="button">Copiar</button></div><p>Elige iniciar sesión con ChatGPT y sigue lo que indique el navegador.</p></li><li>Escribe <code>/permissions</code> y elige la opción que te pregunta antes de hacer cambios.</li></ol></div><p class="fine">Compara el comando con la <a href="https://github.com/openai/codex">página de Codex de OpenAI</a> antes de ejecutarlo.</p></div><div class="only" data-t="antigravity"><div class="os-mac"><ol class="do"><li>Abre <b>Terminal</b>: pulsa Comando y Espacio, escribe <b>terminal</b> y pulsa Retorno.</li><li>Instálalo. Copia esto, pégalo con Comando y V y pulsa Retorno:<div class="cmd"><code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code><button data-copy="curl -fsSL https://antigravity.google/cli/install.sh | bash" type="button">Copiar</button></div></li><li>Cuando termine, cierra esa ventana y abre otra.</li><li>Crea una carpeta de práctica y entra en ella, una línea cada vez:<div class="cmd"><code>mkdir practice</code><button data-copy="mkdir practice" type="button">Copiar</button></div><div class="cmd"><code>cd practice</code><button data-copy="cd practice" type="button">Copiar</button></div></li><li>Inícialo:<div class="cmd"><code>agy</code><button data-copy="agy" type="button">Copiar</button></div><p>Inicia sesión con tu cuenta de Google en el navegador. Si el ordenador dice que no encuentra <code>agy</code>, escribe <code>~/.local/bin/agy</code>.</p></li><li>Cuando pida hacer algo, lee la petición antes de aceptar.</li></ol></div><div class="os-win"><ol class="do"><li>Abre <b>PowerShell</b>: pulsa la tecla Windows, escribe <b>powershell</b> y pulsa Intro.</li><li>Instálalo. Copia esto, pégalo con Ctrl y V y pulsa Intro:<div class="cmd"><code>irm https://antigravity.google/cli/install.ps1 | iex</code><button data-copy="irm https://antigravity.google/cli/install.ps1 | iex" type="button">Copiar</button></div></li><li>Cuando termine, cierra esa ventana y abre otra.</li><li>Crea una carpeta de práctica y entra en ella, una línea cada vez:<div class="cmd"><code>mkdir practice</code><button data-copy="mkdir practice" type="button">Copiar</button></div><div class="cmd"><code>cd practice</code><button data-copy="cd practice" type="button">Copiar</button></div></li><li>Inícialo:<div class="cmd"><code>agy</code><button data-copy="agy" type="button">Copiar</button></div><p>Inicia sesión con tu cuenta de Google en el navegador.</p></li><li>Cuando pida hacer algo, lee la petición antes de aceptar.</li></ol></div><p class="fine">Compara el comando con la <a href="https://antigravity.google/docs/cli-install">página de instalación de Google</a> antes de ejecutarlo.</p></div><div class="only" data-t="opencode"><div class="os-mac"><ol class="do"><li>Abre <b>Terminal</b>: pulsa Comando y Espacio, escribe <b>terminal</b> y pulsa Retorno.</li><li>Instálalo. Copia esto, pégalo con Comando y V y pulsa Retorno:<div class="cmd"><code>curl -fsSL https://opencode.ai/v2/install | bash</code><button data-copy="curl -fsSL https://opencode.ai/v2/install | bash" type="button">Copiar</button></div></li><li>Cuando termine, cierra esa ventana y abre otra.</li><li>Crea una carpeta de práctica y entra en ella, una línea cada vez:<div class="cmd"><code>mkdir practice</code><button data-copy="mkdir practice" type="button">Copiar</button></div><div class="cmd"><code>cd practice</code><button data-copy="cd practice" type="button">Copiar</button></div></li><li>Inícialo:<div class="cmd"><code>opencode</code><button data-copy="opencode" type="button">Copiar</button></div><p>Escribe <code>/models</code> y elige uno marcado como gratuito (free).</p></li><li>Pulsa Mayús y Tab hasta que diga <b>Plan</b>, que mira sin editar tus archivos, en tu primera sesión.</li></ol></div><div class="os-win"><ol class="do"><li>Abre el <b>Símbolo del sistema</b>: pulsa la tecla Windows, escribe <b>símbolo del sistema</b> y pulsa Intro.</li><li>Instala <b>Node.js</b> (versión LTS) desde <a href="https://nodejs.org/">nodejs.org</a> con las opciones por defecto. OpenCode en Windows lo necesita.</li><li>Instálalo. Copia esto, pégalo con Ctrl y V y pulsa Intro:<div class="cmd"><code>npm install -g @opencode/cli</code><button data-copy="npm install -g @opencode/cli" type="button">Copiar</button></div></li><li>Cuando termine, cierra esa ventana y abre otra.</li><li>Crea una carpeta de práctica y entra en ella, una línea cada vez:<div class="cmd"><code>mkdir practice</code><button data-copy="mkdir practice" type="button">Copiar</button></div><div class="cmd"><code>cd practice</code><button data-copy="cd practice" type="button">Copiar</button></div></li><li>Inícialo:<div class="cmd"><code>opencode</code><button data-copy="opencode" type="button">Copiar</button></div><p>Escribe <code>/models</code> y elige uno marcado como gratuito (free).</p></li><li>Pulsa Mayús y Tab hasta que diga <b>Plan</b>, que mira sin editar tus archivos, en tu primera sesión.</li></ol></div><p class="fine">Compara el comando con la <a href="https://opencode.ai/download">página de descarga de OpenCode</a> antes de ejecutarlo.</p></div><p>Ahora envía un primer mensaje:</p><div class="cmd"><code>¿En qué me puedes ayudar en esta carpeta? Dame cinco ejemplos.</code><button data-copy="¿En qué me puedes ayudar en esta carpeta? Dame cinco ejemplos." type="button">Copiar</button></div><div class="note"><p><b>Un comando de instalación descarga un programa y lo ejecuta.</b> Pégalo solo si viene de la página del propio fabricante, nunca de un mensaje o un comentario.</p></div><h3>Cómo se ve</h3><div data-replay="start"></div><h3>Tres cosas que te sacan de un apuro</h3>
 <ul>
 <li>Pulsa <b>Esc</b> para interrumpir al agente mientras trabaja.</li>
-<li>Escribe <code>/exit</code> para salir.</li>
+<li>Escribe <code>/exit</code> para salir. En OpenCode, pulsa Ctrl y X, y luego Q.</li>
 <li>¿Algo confuso en pantalla? Cópialo o descríbelo y pregunta al agente qué significa.</li>
 </ul>
 <h3>Qué pasa cuando lo usas</h3>
 <p>Dentro hay un <b>modelo</b>, la IA que decide qué intentar. El programa que lo rodea es el <b>harness</b> (arnés): permite al modelo leer y cambiar archivos, ejecutar cosas y pedirte permiso. Tú describes un objetivo, él propone una acción, tú decides, él actúa y mira el resultado. Se repite hasta terminar. Apréndelo una vez y te sirve en los cuatro.</p>
-<div class="mark"><button aria-pressed="false" data-mark="1" type="button"></button><span>Terminado cuando el agente haya respondido tu primer mensaje.</span></div>
+<div class="mark"><button aria-pressed="false" data-mark="setup" type="button"></button><span>Terminado cuando el agente haya respondido tu primer mensaje.</span></div>
 </section>
-<section aria-labelledby="h-ideas-s" data-step="2" id="ideas-s">
-<h2 id="h-ideas-s">2. Ver lo que es posible</h2>
+<section aria-labelledby="h-ideas-s" id="ideas-s">
+<h2 id="h-ideas-s">Ver lo que es posible</h2>
 <p>La mayoría empieza demasiado pequeño porque no ha visto lo que se puede hacer. Lee algunos, aunque no sean de tus intereses, y toma prestado uno.</p>
 <h3>Cosas que podrías crear</h3><p>Cada tarjeta es algo que una persona puede crear en una tarde. Tres funcionan aquí mismo, para que veas qué significa «una pequeña app».</p><div class="gallery" id="gallery"></div><h3>Problemas cotidianos para delegar</h3><div aria-label="Mostrar ideas sobre" class="filter" id="filter" role="group"></div>
 <ul class="ideas" id="ideas"></ul>
 <p>¿Sigues sin ideas? Deja que el agente te entreviste sobre tu semana:</p><div class="cmd"><code>Pregúntame por mi semana, una pregunta cada vez, para encontrar tareas, documentos o decisiones en las que puedas ayudar. Tras unas ocho preguntas, propón tres proyectos pequeños y di cuál probar primero.</code><button data-copy="Pregúntame por mi semana, una pregunta cada vez, para encontrar tareas, documentos o decisiones en las que puedas ayudar. Tras unas ocho preguntas, propón tres proyectos pequeños y di cuál probar primero." type="button">Copiar</button></div>
-<div class="mark"><button aria-pressed="false" data-mark="2" type="button"></button><span>Terminado cuando tengas una idea que de verdad usarías.</span></div>
+<div class="mark"><button aria-pressed="false" data-mark="ideas-s" type="button"></button><span>Terminado cuando tengas una idea que de verdad usarías.</span></div>
 </section>
-<section aria-labelledby="h-think" data-step="3" id="think">
-<h2 id="h-think">3. Pensarlo bien</h2>
+<section aria-labelledby="h-think" id="think">
+<h2 id="h-think">Pensarlo bien</h2>
 <p>Antes de que el agente cree nada, úsalo para entender cuál es el problema. Aquí es donde más ayuda, y solo cuesta unos minutos.</p>
 <h3>Primero, cuéntalo sin ordenar</h3>
 <p>No ordenes tus ideas. Escribe o dicta lo que te preocupa y añade:</p><div class="cmd"><code>Antes de proponer nada, hazme preguntas de una en una hasta entender el problema. Luego repítemelo en dos frases.</code><button data-copy="Antes de proponer nada, hazme preguntas de una en una hasta entender el problema. Luego repítemelo en dos frases." type="button">Copiar</button></div>
@@ -430,9 +492,9 @@ h1{font-size:clamp(2.5rem,6.5vw,4.3rem);line-height:1.04;font-weight:800}
 <h3>Lleva la contraria</h3><div class="cmd"><code>Argumenta en contra de la opción que elegí. ¿Qué estoy suponiendo que quizá no sea cierto?</code><button data-copy="Argumenta en contra de la opción que elegí. ¿Qué estoy suponiendo que quizá no sea cierto?" type="button">Copiar</button></div>
 <h3>Prueba algo pequeño</h3><div class="cmd"><code>¿Cuál es la versión más pequeña que podríamos probar en 30 minutos para saber si funciona?</code><button data-copy="¿Cuál es la versión más pequeña que podríamos probar en 30 minutos para saber si funciona?" type="button">Copiar</button></div>
 <p>Tú decides. El agente puede equivocarse o darte demasiado la razón, así que trata su opinión como una más y comprueba los datos importantes.</p>
-<div class="mark"><button aria-pressed="false" data-mark="3" type="button"></button><span>Terminado cuando puedas explicar el problema en dos frases.</span></div>
+<div class="mark"><button aria-pressed="false" data-mark="think" type="button"></button><span>Terminado cuando puedas explicar el problema en dos frases.</span></div>
 </section>
-<section aria-labelledby="h-project" data-step="4" id="project">
+<section aria-labelledby="h-project" id="project">
 <h2 id="h-project">4. Convertirlo en proyecto</h2>
 <p>Un chat olvida. Un <b>proyecto</b> es una carpeta con unos pocos archivos de texto que guardan lo importante, para que cualquier sesión nueva, incluso de otro agente, siga donde lo dejaste. Codex, Antigravity y OpenCode leen <code>AGENTS.md</code> por sí solos, y el <code>CLAUDE.md</code> de una línea remite a Claude Code a las mismas reglas. El <code>.md</code> del final significa Markdown, que es texto sin formato.</p>
 <div class="files"><details><summary><code>AGENTS.md</code> las reglas de la casa, en un archivo que leen muchos agentes</summary><div class="cmd"><code># Cómo trabajar en esta carpeta
@@ -483,16 +545,16 @@ Lo más reciente primero: qué se hizo, qué está atascado, qué viene ahora." 
 </form>
 <div class="cmd"><code id="startmsg"></code><button id="startcopy" type="button">Copiar</button></div>
 <h3>Cada vez que vuelvas</h3><p>Abre la terminal, escribe <code>cd practice</code> (o el nombre de la carpeta de tu proyecto), inicia tu agente y envía:</p><div class="cmd"><code>Lee los archivos del proyecto y dime dónde lo dejamos y qué propones ahora.</code><button data-copy="Lee los archivos del proyecto y dime dónde lo dejamos y qué propones ahora." type="button">Copiar</button></div><p>Y antes de parar:</p><div class="cmd"><code>Actualiza los archivos del proyecto para que una sesión nueva, sin memoria de esta, pueda continuar.</code><button data-copy="Actualiza los archivos del proyecto para que una sesión nueva, sin memoria de esta, pueda continuar." type="button">Copiar</button></div>
-<div class="mark"><button aria-pressed="false" data-mark="4" type="button"></button><span>Terminado cuando una sesión nueva pueda decirte dónde lo dejaste.</span></div>
+<div class="mark"><button aria-pressed="false" data-mark="project" type="button"></button><span>Terminado cuando una sesión nueva pueda decirte dónde lo dejaste.</span></div>
 </section>
-<section aria-labelledby="h-skills" data-step="5" id="skills">
+<section aria-labelledby="h-skills" id="skills">
 <h2 id="h-skills">5. Usar skills</h2>
 <p>Una <b>skill</b> es un conjunto de instrucciones guardadas que el agente carga cuando una tarea lo requiere, por ejemplo cómo tratar una hoja de cálculo o cómo te gusta un resumen semanal. Es una carpeta con un archivo llamado <code>SKILL.md</code>. Los cuatro agentes usan este formato, pero las buscan en sitios distintos.</p>
 <table class="apps"><thead><tr><th>Agente</th><th>Carpeta de skills del proyecto</th><th>Para ejecutar una tú</th></tr></thead><tbody>
 <tr><th scope="row">Claude Code</th><td><code>.claude/skills</code></td><td>Escribe <code>/</code> y su nombre</td></tr>
 <tr><th scope="row">Codex</th><td><code>.agents/skills</code></td><td>Escribe <code>$</code> y su nombre</td></tr>
 <tr><th scope="row">Antigravity</th><td><code>.agents/skills</code></td><td>Escribe <code>/</code> y su nombre</td></tr>
-<tr><th scope="row">OpenCode</th><td><code>.agents/skills</code> o <code>.claude/skills</code></td><td>Pídela por su nombre</td></tr></tbody></table>
+<tr><th scope="row">OpenCode</th><td><code>.agents/skills</code> o <code>.claude/skills</code></td><td>Escribe <code>@</code> y su nombre</td></tr></tbody></table>
 <h3>Archivos de Word y Excel</h3>
 <div class="only" data-t="claude"><p>Anthropic publica skills para archivos de Word, Excel, PowerPoint y PDF. Con Claude Code en marcha, envía estos comandos de uno en uno:</p><div class="cmd"><code>/plugin marketplace add anthropics/skills</code><button data-copy="/plugin marketplace add anthropics/skills" type="button">Copiar</button></div><div class="cmd"><code>/plugin install document-skills@anthropic-agent-skills</code><button data-copy="/plugin install document-skills@anthropic-agent-skills" type="button">Copiar</button></div><p>Si pide reiniciar, escribe <code>/exit</code> y vuelve a iniciar <code>claude</code>.</p></div>
 <div class="only" data-t="codex antigravity opencode"><p>Simplemente pídelo. Si el agente necesita instalar una herramienta auxiliar para leer o escribir estos archivos, lee qué es antes de aprobarlo.</p></div>
@@ -502,12 +564,12 @@ Lo más reciente primero: qué se hizo, qué está atascado, qué viene ahora." 
 <p>Cuando hayas hecho algo dos veces y te haya gustado el resultado, guárdalo:</p><div class="only" data-t="claude"><div class="cmd"><code>Convierte lo que acabamos de hacer en una skill de este proyecto. Guárdala en .claude/skills con un nombre y una descripción clara de cuándo usarla, y enséñame el archivo antes de terminar.</code><button data-copy="Convierte lo que acabamos de hacer en una skill de este proyecto. Guárdala en .claude/skills con un nombre y una descripción clara de cuándo usarla, y enséñame el archivo antes de terminar." type="button">Copiar</button></div></div><div class="only" data-t="codex antigravity opencode"><div class="cmd"><code>Convierte lo que acabamos de hacer en una skill de este proyecto. Guárdala en .agents/skills con un nombre y una descripción clara de cuándo usarla, y enséñame el archivo antes de terminar.</code><button data-copy="Convierte lo que acabamos de hacer en una skill de este proyecto. Guárdala en .agents/skills con un nombre y una descripción clara de cuándo usarla, y enséñame el archivo antes de terminar." type="button">Copiar</button></div></div>
 <div class="note"><p><b>Una skill puede indicar a Claude que ejecute programas.</b> Instala skills solo de gente en la que confíes y pide a Claude que te explique las que no conozcas antes de usarlas.</p></div>
 <p class="fine">Más información: <a href="https://code.claude.com/docs/en/skills">skills de Claude Code</a> y el <a href="https://github.com/anthropics/skills">repositorio de skills</a> de Anthropic (en inglés).</p>
-<div class="mark"><button aria-pressed="false" data-mark="5" type="button"></button><span>Terminado cuando hayas usado una skill a propósito.</span></div>
+<div class="mark"><button aria-pressed="false" data-mark="skills" type="button"></button><span>Terminado cuando hayas usado una skill a propósito.</span></div>
 </section>
-<section aria-labelledby="h-tracks" data-step="6" id="tracks">
-<h2 id="h-tracks">6. Crear algo</h2>
+<section aria-labelledby="h-tracks" id="tracks">
+<h2 id="h-tracks">3. Crear algo</h2>
 <p>Elige el que más se parezca a algo que necesites este mes. Todos siguen el mismo camino: mirar, pedir, crear y comprobar.</p>
-<p>Para abrir tu carpeta de práctica y arrastrar archivos dentro, escribe esto en la terminal antes de iniciar el agente (después de <code>cd practice</code>):</p><div class="os-mac"><div class="cmd"><code>open .</code><button data-copy="open ." type="button">Copiar</button></div></div><div class="os-win"><div class="cmd"><code>explorer .</code><button data-copy="explorer ." type="button">Copiar</button></div></div>
+<p>Para abrir tu carpeta de práctica y arrastrar archivos dentro, escribe esto en la terminal antes de iniciar el agente (después de <code>cd practice</code>):</p><div class="os-switch"></div><div class="os-mac"><div class="cmd"><code>open .</code><button data-copy="open ." type="button">Copiar</button></div></div><div class="os-win"><div class="cmd"><code>explorer .</code><button data-copy="explorer ." type="button">Copiar</button></div></div>
 <div aria-label="Tipos de proyecto" class="tabs" role="tablist">
 <button aria-controls="p-excel" id="t-excel" role="tab" type="button">Hojas de cálculo</button>
 <button aria-controls="p-word" id="t-word" role="tab" type="button">Documentos</button>
@@ -515,11 +577,31 @@ Lo más reciente primero: qué se hizo, qué está atascado, qué viene ahora." 
 <div aria-labelledby="t-excel" id="p-excel" role="tabpanel"><p>Sirve para presupuestos, listas de inscritos, ventas, registros de ejercicio: cualquier cosa en filas. Practica con este archivo de gastos inventado, donde puedes comprobar las respuestas.</p>
 <p><button class="btn" data-file="spending" type="button">Descargar la hoja de práctica (CSV)</button></p><ol class="do"><li>Ponla en la carpeta del proyecto y sitúate.<div class="cmd"><code>Mira spending.csv. Describe lo que contiene y lo que parezca erróneo. No lo cambies.</code><button data-copy="Mira spending.csv. Describe lo que contiene y lo que parezca erróneo. No lo cambies." type="button">Copiar</button></div></li><li>Haz una pregunta real.<div class="cmd"><code>¿En qué se fue el dinero, por categoría? Muéstrame cómo lo sumaste.</code><button data-copy="¿En qué se fue el dinero, por categoría? Muéstrame cómo lo sumaste." type="button">Copiar</button></div></li><li>Pide algo que puedas guardar.<div class="cmd"><code>Crea un archivo de Excel con una hoja resumen por categoría y mes, con fórmulas que pueda comprobar, y un gráfico.</code><button data-copy="Crea un archivo de Excel con una hoja resumen por categoría y mes, con fórmulas que pueda comprobar, y un gráfico." type="button">Copiar</button></div></li></ol><details><summary>Comprueba la respuesta (después de intentarlo)</summary>
 <p>El archivo tiene 43 pagos y un pago del gimnasio está dos veces. Con el duplicado, el total es $7,852.46. Sin él, $7,812.46.</p>
-<table class="nums"><tbody><tr><th scope="row">Vivienda</th><td>$5,550.00</td></tr><tr><th scope="row">Supermercado</th><td>$1,216.09</td></tr><tr><th scope="row">Servicios</th><td>$499.41</td></tr><tr><th scope="row">Comidas fuera</th><td>$378.99</td></tr><tr><th scope="row">Suscripciones</th><td>$207.97</td></tr></tbody></table></details></div>
+<table class="nums"><tbody><tr><th scope="row">Vivienda</th><td>$5,550.00</td></tr><tr><th scope="row">Supermercado</th><td>$1,216.09</td></tr><tr><th scope="row">Servicios</th><td>$499.41</td></tr><tr><th scope="row">Comidas fuera</th><td>$378.99</td></tr><tr><th scope="row">Suscripciones</th><td>$207.97 (o $167.97 sin el duplicado)</td></tr></tbody></table></details></div>
 <div aria-labelledby="t-word" id="p-word" role="tabpanel"><p>Sirve para actas, cartas, informes largos, contratos que quieres entender y formularios. Practica con estas notas desordenadas.</p>
 <p><button class="btn" data-file="notes" type="button">Descargar las notas de práctica</button></p><ol class="do"><li>Entiende antes de reescribir.<div class="cmd"><code>Lee garden-notes.txt. ¿Qué se decidió, qué sigue pendiente y quién debe qué y para cuándo?</code><button data-copy="Lee garden-notes.txt. ¿Qué se decidió, qué sigue pendiente y quién debe qué y para cuándo?" type="button">Copiar</button></div></li><li>Conviértelo en un documento.<div class="cmd"><code>Haz un acta de una página en Word. Incluye solo lo que dicen las notas y pon como preguntas para mí lo que no esté claro.</code><button data-copy="Haz un acta de una página en Word. Incluye solo lo que dicen las notas y pon como preguntas para mí lo que no esté claro." type="button">Copiar</button></div></li><li>Compáralo con la fuente.<div class="cmd"><code>Compara tu documento con las notas línea por línea. ¿Qué añadiste, quitaste o supusiste?</code><button data-copy="Compara tu documento con las notas línea por línea. ¿Qué añadiste, quitaste o supusiste?" type="button">Copiar</button></div></li></ol><p>Con tus propios archivos, trabaja sobre una copia y pide números de página o de sección para poder comprobar lo que diga de documentos largos.</p></div>
 <div aria-labelledby="t-apps" id="p-apps" role="tabpanel"><p>Aquí una app pequeña es un solo archivo que abres en el navegador, hecho solo para tu problema: repartir una cuenta, una lista de equipaje, un cuestionario para tu hijo o un gráfico de tus datos. Sin servidor y sin registro.</p><ol class="do"><li>Describe el momento en que la usarías.<div class="cmd"><code>Quiero repartir los gastos de un viaje entre amigos que pagaron cosas distintas. Hazme preguntas y luego hazlo en un solo archivo HTML que pueda abrir en el navegador. Debe funcionar sin conexión.</code><button data-copy="Quiero repartir los gastos de un viaje entre amigos que pagaron cosas distintas. Hazme preguntas y luego hazlo en un solo archivo HTML que pueda abrir en el navegador. Debe funcionar sin conexión." type="button">Copiar</button></div></li><li>Abre el archivo, pruébalo y di con tus palabras qué falla.<div class="cmd"><code>En la pantalla del móvil los botones son demasiado pequeños y no puedo borrar una entrada. Arregla ambas cosas.</code><button data-copy="En la pantalla del móvil los botones son demasiado pequeños y no puedo borrar una entrada. Arregla ambas cosas." type="button">Copiar</button></div></li><li>Rómpela a propósito.<div class="cmd"><code>Pruébala con casillas vacías, cero, números negativos y nombres muy largos, y arregla lo que falle.</code><button data-copy="Pruébala con casillas vacías, cero, números negativos y nombres muy largos, y arregla lo que falle." type="button">Copiar</button></div></li></ol><p>Al principio úsala solo tú. Pide ayuda antes de publicar en internet algo que guarde datos de otras personas, cobre pagos o necesite contraseñas.</p></div>
-<div class="mark"><button aria-pressed="false" data-mark="6" type="button"></button><span>Terminado cuando hayas creado algo y lo hayas comprobado.</span></div>
+<div class="mark"><button aria-pressed="false" data-mark="tracks" type="button"></button><span>Terminado cuando hayas creado algo y lo hayas comprobado.</span></div>
+</section>
+<section aria-labelledby="h-l-commands" data-lesson="commands" id="l-commands"></section>
+<section aria-labelledby="h-l-permissions" data-lesson="permissions" id="l-permissions"></section>
+<section aria-labelledby="h-l-plan" data-lesson="plan" id="l-plan"></section>
+<section aria-labelledby="h-l-memory" data-lesson="memory" id="l-memory"></section>
+<section aria-labelledby="h-l-session" data-lesson="session" id="l-session"></section>
+<section aria-labelledby="h-l-undo" data-lesson="undo" id="l-undo"></section>
+<section aria-labelledby="h-l-skills" data-lesson="skillslesson" id="l-skills"></section>
+<section aria-labelledby="h-l-connect" data-lesson="connect" id="l-connect"></section>
+<section aria-labelledby="h-l-helpers" data-lesson="helpers" id="l-helpers"></section>
+<section aria-labelledby="h-play" id="play">
+<h2 id="h-play">Zona de práctica</h2>
+<p>Escribe a un agente de mentira como lo harías a uno de verdad. No se envía nada y no hay archivos reales. Elige un agente para practicar sus comandos.</p>
+<div id="playbox"></div>
+</section>
+<section aria-labelledby="h-cmdref" id="cmdref">
+<h2 id="h-cmdref">Buscador de comandos</h2>
+<p>La misma tarea suele llamarse distinto en cada agente. Elige el tuyo.</p>
+<div id="cmdref-table"></div>
+<p class="fine">Tomado de la documentación de cada fabricante. Los comandos cambian a menudo: escribe / en tu agente para ver su lista actual.</p>
 </section>
 <section aria-labelledby="h-mistakes" id="mistakes">
 <h2 id="h-mistakes">Caza el error</h2>
@@ -527,9 +609,10 @@ Lo más reciente primero: qué se hizo, qué está atascado, qué viene ahora." 
 <div id="quiz"></div>
 </section>
 <section aria-labelledby="h-undo" id="undo">
-<h2 id="h-undo">Deshacer y recuperar</h2>
+<h2 id="h-undo">2. Deshacer y recuperar</h2>
 <p>Saber que puedes volver atrás es lo que permite experimentar tranquilo. Prepara tu red de seguridad <b>antes</b> de necesitarla.</p>
 <h3>Copia la carpeta primero</h3>
+<div class="os-switch"></div>
 <p>Desde la carpeta que contiene tu carpeta de práctica, envía esto en la terminal. Cierra antes el agente o usa otra ventana.</p>
 <div class="os-mac"><div class="cmd"><code>cp -R practice practice-backup</code><button data-copy="cp -R practice practice-backup" type="button">Copiar</button></div></div>
 <div class="os-win"><div class="cmd"><code>Copy-Item -Recurse practice practice-backup</code><button data-copy="Copy-Item -Recurse practice practice-backup" type="button">Copiar</button></div></div>
@@ -538,9 +621,12 @@ Lo más reciente primero: qué se hizo, qué está atascado, qué viene ahora." 
 <div class="cmd"><code>Haz una lista de todos los archivos que creaste, cambiaste, moviste o borraste en esta sesión. No cambies nada ahora.</code><button data-copy="Haz una lista de todos los archivos que creaste, cambiaste, moviste o borraste en esta sesión. No cambies nada ahora." type="button">Copiar</button></div>
 <h3>Deshacerlo</h3>
 <div class="only" data-t="claude"><p>Escribe <code>/rewind</code>, o pulsa <b>Esc</b> dos veces con la línea vacía, elige el momento al que volver y escoge restaurar el código.</p><p><b>No lo recupera todo.</b> No se restauran los archivos que solo cambió, movió o borró un comando de terminal. Por eso se copia antes la carpeta. Mira <a href="https://code.claude.com/docs/en/checkpointing">cómo funciona rebobinar</a> (en inglés).</p></div>
-<div class="only" data-t="codex antigravity opencode"><p>No cuentes con un botón de deshacer. Pide al agente que revierta su último cambio, revisa tú los archivos y copia de tu respaldo si falta algo.</p></div>
+<div class="only" data-t="codex"><p>No cuentes con un botón de deshacer. Pide al agente que revierta su último cambio, revisa tú los archivos y copia de tu respaldo si falta algo.</p></div>
+<div class="only" data-t="antigravity"><p>Escribe <code>/rewind</code> para volver a un mensaje anterior. Comprueba después tus archivos y copia de tu respaldo si falta algo.</p></div>
+<div class="only" data-t="opencode"><p>Escribe <code>/undo</code>. Recupera archivos solo si la carpeta usa Git, un control de versiones, y no revierte comandos de terminal. Sin Git, copia de tu respaldo.</p></div>
 <h3>Si falta un archivo</h3>
 <p>Deja de trabajar en esa carpeta. Busca en tu copia, luego en la Papelera y después en el historial de versiones de tu nube. Un archivo borrado por un comando de terminal a menudo no pasa por la Papelera.</p>
+<div class="mark"><button data-mark="undo" type="button"></button><span>Terminado cuando tengas una copia de tu carpeta de práctica.</span></div>
 </section>
 <section aria-labelledby="h-packs" id="packs">
 <h2 id="h-packs">Paquetes iniciales</h2>
@@ -553,15 +639,15 @@ Lo más reciente primero: qué se hizo, qué está atascado, qué viene ahora." 
 <div id="weeklist"></div>
 </section>
 <section aria-labelledby="h-t-practice" id="t-practice">
-<h2 id="h-t-practice">Practica en el navegador</h2>
-<p>Opcional. El paso 1 tiene todos los comandos necesarios. Ven aquí si la terminal te resulta rara y quieres practicar donde nada se puede romper.</p><p>Empieza en una terminal que funciona dentro del navegador, donde ningún error de tecleo daña tu ordenador. Usa un ordenador con teclado físico: estas lecciones no van bien en el móvil. Prueba WebTerm 15 minutos y luego Learn Claude Code para ver un agente trabajando. Los sitios están en inglés.</p>
+<h2 id="h-t-practice">Sitios gratuitos externos</h2>
+<p>Buenos ejercicios hechos por otras personas. Estos enlaces salen de este sitio y cada uno tiene sus propias normas de privacidad.</p><p>Empieza en una terminal que funciona dentro del navegador, donde ningún error de tecleo daña tu ordenador. Usa un ordenador con teclado físico: estas lecciones no van bien en el móvil. Prueba WebTerm 15 minutos y luego Learn Claude Code para ver un agente trabajando. Los sitios están en inglés.</p>
 <table class="sites"><thead><tr><th>Sitio</th><th>Qué ofrece</th><th class="facts">Coste y cuenta</th></tr></thead><tbody id="sites"></tbody></table>
 <p class="fine">Algunos datos no se pudieron comprobar en los propios sitios y así se indica. Abre un sitio antes de recomendarlo.</p>
 </section>
 <section aria-labelledby="h-t-commands" id="t-commands">
-<h2 id="h-t-commands">Aprende ocho comandos</h2>
+<h2 id="h-t-commands">Nociones de terminal: ocho comandos</h2>
 <p>La terminal es una ventana de texto donde escribes instrucciones a tu ordenador. Los agentes trabajan ahí, así que unos pocos fundamentos hacen que todo lo demás resulte familiar.</p>
-<div class="note"><p><b>Para abrirla:</b> <span class="os" data-os="mac">pulsa <kbd>Cmd</kbd>+<kbd>Espacio</kbd>, escribe Terminal y pulsa <kbd>Intro</kbd>.</span><span class="os" data-os="win">pulsa <kbd>Win</kbd>+<kbd>X</kbd> y elige Windows PowerShell. En Windows 11 puede llamarse Terminal.</span></p></div>
+<div class="os-switch"></div><div class="note"><p><b>Para abrirla:</b> <span class="os" data-os="mac">pulsa <kbd>Cmd</kbd>+<kbd>Espacio</kbd>, escribe Terminal y pulsa <kbd>Intro</kbd>.</span><span class="os" data-os="win">pulsa <kbd>Win</kbd>+<kbd>X</kbd> y elige Windows PowerShell. En Windows 11 puede llamarse Terminal.</span></p></div>
 <p>Funcionan igual en Mac y en Windows PowerShell.</p>
 <table class="cmds"><thead><tr><th>Para hacer esto</th><th>Escribe esto</th></tr></thead><tbody id="cmds"></tbody></table>
 <div class="lab">
@@ -657,11 +743,11 @@ function cmd(text,noCopy){var box=h("div",{class:"cmd"},h("code",{text:text}));i
 document.addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(b)copy(b.getAttribute("data-copy"),b)});
 
 /* settings */
-function setTool(v,save){root.setAttribute("data-tool",v);$$("[data-tool-btn]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-tool-btn")===v)});$("#tool").value=v;if(save)store.set("z2a-tool",v)}
+function setTool(v,save){root.setAttribute("data-tool",v);$("#tool").value=v;if(save)store.set("z2a-tool",v);if(typeof onTool!=="undefined"&&onTool)onTool.forEach(function(f){f()});paintChoice()}
+function paintChoice(){$$("[data-tool-btn]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-tool-btn")===root.getAttribute("data-tool"))});$$("[data-os-btn]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-os-btn")===root.getAttribute("data-os"))});var w=$("#showing");if(w)w.textContent=L(["Your steps: ","Tus pasos: "])+$("#tool").selectedOptions[0].textContent+L([" on "," en "])+(root.getAttribute("data-os")==="win"?"Windows":"Mac")}
 $$("[data-tool-btn]").forEach(function(b){b.onclick=function(){setTool(b.getAttribute("data-tool-btn"),true)}});
 $("#tool").onchange=function(){setTool(this.value,true)};
-function setOS(v,save){root.setAttribute("data-os",v);$("#mac").setAttribute("aria-pressed",v==="mac");$("#win").setAttribute("aria-pressed",v==="win");if(save)store.set("z2a-os",v)}
-$("#mac").onclick=function(){setOS("mac",true)};$("#win").onclick=function(){setOS("win",true)};
+function setOS(v,save){root.setAttribute("data-os",v);if(save)store.set("z2a-os",v);paintChoice()}
 setTool(store.get("z2a-tool","claude"),false);
 setOS(store.get("z2a-os",/Win/i.test(navigator.platform||"")?"win":"mac"),false);
 var th=store.get("z2a-theme",null);if(th)root.setAttribute("data-theme",th);
@@ -676,12 +762,13 @@ var wasOpen=[];
 addEventListener("beforeprint",function(){wasOpen=$$("main details:not([open])");wasOpen.forEach(function(d){d.open=true})});
 addEventListener("afterprint",function(){wasOpen.forEach(function(d){d.open=false})});
 
-/* router */
-var sections=$$("main > section"),links=$$("#nav a[href^='#']");
-var order=["home"].concat(links.map(function(a){return a.hash.slice(1)}));
+/* router: two paths, each with its own contents list */
+var sections=$$("main > section"),links=$$("#nav a[href^='#']"),path="learn";
+var PATHS={};$$("#nav [data-path]").forEach(function(d){PATHS[d.getAttribute("data-path")]=[].map.call(d.querySelectorAll("a[href^='#']"),function(a){return a.hash.slice(1)})});
+var ids=sections.map(function(x){return x.id});
 function nameOf(id){if(id==="home")return L(T.home);var a=$('#nav a[href="#'+id+'"]');return a?a.textContent:id}
 var current="home",booted=false;
-function idFromHash(){var x=location.hash.slice(1);if(x==="terminal")x="t-practice";return order.indexOf(x)>-1?x:null}
+function idFromHash(){var x=location.hash.slice(1);if(x==="terminal")x="t-practice";return ids.indexOf(x)>-1?x:null}
 function show(id){
  current=id;var all=root.classList.contains("all");
  sections.forEach(function(s){s.hidden=!all&&s.id!==id});
@@ -689,8 +776,12 @@ function show(id){
  $("#lang").href=(LANG==="es"?"index.html":"es.html")+(id==="home"?"":"#"+id);
  sections.forEach(function(s){var up=!all&&s.id===id&&id!=="home";[].forEach.call(s.querySelectorAll("h2,h3,h4"),function(t){if(up)t.setAttribute("aria-level",+t.tagName[1]-1);else t.removeAttribute("aria-level")})});
  root.classList.toggle("landing",!all&&id==="home");
- var p=$("#pager");p.textContent="";var i=order.indexOf(id);
- if(!all){if(i>0)p.appendChild(h("a",{href:"#"+order[i-1],text:L(T.prev)+nameOf(order[i-1])}));if(i<order.length-1)p.appendChild(h("a",{class:"next",href:"#"+order[i+1],text:L(T.next)+nameOf(order[i+1])}))}
+ if(id!=="home"&&PATHS[path].indexOf(id)<0)path=PATHS.setup.indexOf(id)>-1?"setup":"learn";
+ $$("#nav [data-path]").forEach(function(d){d.hidden=d.getAttribute("data-path")!==path});
+ $$("[data-tab]").forEach(function(a){if(id!=="home"&&a.getAttribute("data-tab")===path)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
+ progress();
+ var p=$("#pager");p.textContent="";var order=PATHS[path],i=order.indexOf(id);
+ if(!all&&id!=="home"){if(i>0)p.appendChild(h("a",{href:"#"+order[i-1],text:L(T.prev)+nameOf(order[i-1])}));if(i<order.length-1)p.appendChild(h("a",{class:"next",href:"#"+order[i+1],text:L(T.next)+nameOf(order[i+1])}));else if(path==="learn")p.appendChild(h("a",{class:"next",href:"#setup",text:L(["Ready? Go to Set up","¿Listo? Ir a Instalar"])}))}
  menu(false);
  if(booted){if(all)document.getElementById(id).scrollIntoView();else scrollTo(0,0);$("#main").focus({preventScroll:true})}
 }
@@ -703,10 +794,12 @@ addEventListener("hashchange",function(){var id=idFromHash();if(id)show(id);else
 $("#all").onchange=function(){root.classList.toggle("all",this.checked);pop(false);show(current);if(!this.checked)scrollTo(0,0)};
 
 /* progress */
-var done=store.get("z2a-done2",{});
-$$("main section[data-step]").forEach(function(s){var n=s.getAttribute("data-step");if(n==="0")return;if(!s.querySelector("[data-mark]"))return});
-function progress(){var n=0;for(var i=1;i<=6;i++){var on=!!done[i];if(on)n++;var b=$('[data-mark="'+i+'"]');if(b){b.setAttribute("aria-pressed",on);b.textContent=L(on?T.isdone:T.mark).replace("{n}",i)}var a=$('.spine a[data-n="'+i+'"]');if(a)a.classList.toggle("done",on)}$("#count").textContent=n+" "+L(T.steps);$("#meter").style.width=(n/6*100)+"%"}
-$$("[data-mark]").forEach(function(b){b.onclick=function(){var i=b.getAttribute("data-mark");done[i]=!done[i];store.set("z2a-done2",done);progress()}});
+var done=store.get("z2a-done3",null);
+if(!done){done={};var old=store.get("z2a-done2",{});["","setup","ideas-s","think","project","skills","tracks"].forEach(function(k,i){if(old[i])done[k]=true})}
+function progress(){var n=0,all=0;links.forEach(function(a){a.classList.toggle("done",!!done[a.hash.slice(1)])});
+ $$("[data-mark]").forEach(function(b){var k=b.getAttribute("data-mark"),on=!!done[k];b.setAttribute("aria-pressed",on);b.textContent=L(on?["Done","Hecho"]:["Mark this done","Marcar como hecho"]);if(PATHS[path].indexOf(k)>-1){all++;if(on)n++}});
+ $("#count").textContent=L(path==="setup"?["Set up: ","Instalar: "]:["Learn: ","Aprender: "])+n+L([" of "," de "])+all+L([" done"," hechos"]);$("#meter").style.width=(all?n/all*100:0)+"%"}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-mark]");if(!b)return;var k=b.getAttribute("data-mark");done[k]=!done[k];store.set("z2a-done3",done);progress()});
 
 /* downloads */
 function save(name,data,type){var u=URL.createObjectURL(new Blob([data],{type:type})),a=h("a",{href:u,download:name});document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000)}
@@ -791,7 +884,7 @@ var SIM=[
   choices:[
    [["Allow reading","Permitir la lectura"],["Right. Reading this one file is exactly what you asked for, and it changes nothing.","Correcto. Leer ese archivo es justo lo que pediste, y no cambia nada."],true],
    [["Don’t allow","No permitir"],["Safe, and always an option. Here it just means the agent cannot answer. It was asking only to read the file you named.","Es seguro y siempre puedes hacerlo. Aquí solo significa que el agente no puede responder. Solo pedía leer el archivo que nombraste."],false]]},
- {say:[["agent",["Housing $5,550.00, groceries $1,216.09, utilities $499.41, eating out $378.99, subscriptions $247.97.","Vivienda $5,550.00, supermercado $1,216.09, servicios $499.41, comidas fuera $378.99, suscripciones $247.97."]],
+ {say:[["agent",["Housing $5,550.00, groceries $1,216.09, utilities $499.41, eating out $378.99, subscriptions $207.97.","Vivienda $5,550.00, supermercado $1,216.09, servicios $499.41, comidas fuera $378.99, suscripciones $207.97."]],
        ["agent",["I noticed one gym payment listed twice. I can make a cleaned copy and delete the original.","Vi un pago del gimnasio repetido. Puedo crear una copia corregida y borrar el original."]]],
   ask:["Read the plan before you agree. What do you say?","Lee el plan antes de aceptar. ¿Qué respondes?"],
   choices:[
@@ -801,7 +894,7 @@ var SIM=[
   ask:["Last step. How do you check the result?","Último paso. ¿Cómo compruebas el resultado?"],
   choices:[
    [["It sounds confident, so I will use it.","Suena seguro, así que lo usaré."],["Confidence is not evidence. In this very session, check the subscriptions figure: it counted the gym twice.","La seguridad no es una prueba. En esta misma sesión, mira la cifra de suscripciones: contó el gimnasio dos veces."],false],
-   [["Show me how you got the subscriptions total, using the cleaned copy.","Muéstrame cómo calculaste el total de suscripciones, usando la copia corregida."],["Well caught. The first answer was $247.97, which counted the gym twice. From the cleaned copy it is $207.97.","Bien visto. La primera respuesta fue $247.97, que contaba dos veces el gimnasio. Con la copia corregida son $207.97."],true]]}]},
+   [["Show me how you got the subscriptions total, using the cleaned copy.","Muéstrame cómo calculaste el total de suscripciones, usando la copia corregida."],["Well caught. The first answer was $207.97, which counted the gym twice. From the cleaned copy it is $167.97.","Bien visto. La primera respuesta fue $207.97, que contaba dos veces el gimnasio. Con la copia corregida son $167.97."],true]]}]},
 {name:["Tidy a messy folder","Ordenar una carpeta"],steps:[
  {say:[["dim",["You are in a folder of 200 files with names like IMG_4821.jpg.","Estás en una carpeta con 200 archivos con nombres como IMG_4821.jpg."]]],
   ask:["What do you type first?","¿Qué escribes primero?"],
@@ -1107,7 +1200,254 @@ var after=none.nextSibling;
 [h("h3",{text:L(["Give it a look","Dale un estilo"])}),h("p",{text:L(["You do not need design words. Pick a look and add its line to the end of your request.","No necesitas saber de diseño. Elige un estilo y añade su frase al final de tu petición."])}),looks].forEach(function(e){gal.parentNode.insertBefore(e,after)});
 })();
 
-progress();show(idFromHash()||"home");booted=true;setTimeout(function(){var b=booted;booted=false;show(current);booted=b},0);
+/* ---------- agents: verified command names, one map per agent ---------- */
+var D={
+claude:{name:"Claude Code",start:"claude",mem:"CLAUDE.md",dir:".claude/skills",run:"/",asks:true,c:{help:"/help",clear:"/clear",compact:"/compact",context:"/context",resume:"/resume",model:"/model",perm:"/permissions",plan:"/plan",init:"/init",memory:"/memory",skills:"/skills",mcp:"/mcp",agents:"/agents",hooks:"/hooks",plugins:"/plugin",undo:"/rewind",diff:"/diff",usage:"/usage",side:"/btw",exit:"/exit"}},
+codex:{name:"Codex",start:"codex",mem:"AGENTS.md",dir:".agents/skills",run:"$",asks:false,c:{clear:"/clear",compact:"/compact",context:"/status",resume:"/resume",model:"/model",perm:"/permissions",plan:"/plan",init:"/init",memory:"/memories",skills:"/skills",mcp:"/mcp",agents:"/agents",hooks:"/hooks",plugins:"/plugins",diff:"/diff",usage:"/usage",side:"/side",exit:"/exit"}},
+antigravity:{name:"Antigravity",start:"agy",mem:"AGENTS.md",dir:".agents/skills",run:"/",asks:true,c:{help:"/help",clear:"/clear",compact:"/compact",context:"/context",resume:"/resume",model:"/model",perm:"/permissions",plan:"/plan",memory:"/learn",skills:"/skills",mcp:"/mcp",agents:"/agents",hooks:"/hooks",plugins:"/plugin",undo:"/rewind",diff:"/diff",usage:"/usage",side:"/btw",exit:"/exit"}},
+opencode:{name:"OpenCode",start:"opencode",mem:"AGENTS.md",dir:".agents/skills",run:"@",asks:false,c:{clear:"/new",resume:"/sessions",model:"/models",plan:"/agents",mcp:"/mcps",undo:"/undo",redo:"/redo",side:"/btw"}}};
+var CON=[
+["help",["See the commands you can use","Ver los comandos disponibles"]],
+["clear",["Start a fresh conversation","Empezar una conversación nueva"]],
+["compact",["Shorten a long conversation but keep the main points","Resumir una conversación larga sin perder lo importante"]],
+["context",["See how full the conversation is","Ver cuánto espacio ocupa la conversación"]],
+["resume",["Go back to an earlier conversation","Volver a una conversación anterior"]],
+["plan",["Have it plan without changing files","Hacer que planifique sin cambiar archivos"]],
+["perm",["Decide what it may do without asking","Decidir qué puede hacer sin preguntar"]],
+["undo",["Go back to before a change","Volver a antes de un cambio"]],
+["redo",["Bring back what you just undid","Recuperar lo que acabas de deshacer"]],
+["diff",["See what changed in your files","Ver qué cambió en tus archivos"]],
+["init",["Write a first rules file for this folder","Crear un primer archivo de reglas para esta carpeta"]],
+["memory",["Manage what it remembers","Gestionar lo que recuerda"]],
+["skills",["See your skills","Ver tus skills"]],
+["mcp",["See connected apps and data","Ver apps y datos conectados"]],
+["agents",["Work with helper agents","Trabajar con agentes ayudantes"]],
+["hooks",["See automatic checks","Ver comprobaciones automáticas"]],
+["plugins",["Add a bundle of skills and tools","Añadir un paquete de skills y herramientas"]],
+["model",["Choose the AI model","Elegir el modelo de IA"]],
+["usage",["See how much you have used","Ver cuánto has usado"]],
+["side",["Ask a quick side question","Hacer una pregunta aparte"]],
+["exit",["Leave","Salir"]]];
+var NOCMD={codex:{undo:["Ask: “Reverse your last change.”","Pide: «Revierte tu último cambio.»"],help:["Type / to see the list","Escribe / para ver la lista"]},
+antigravity:{init:["Ask it to write AGENTS.md","Pídele que escriba AGENTS.md"]},
+opencode:{help:["Press Ctrl and P","Pulsa Ctrl y P"],compact:["Happens by itself when the conversation gets long","Ocurre solo cuando la conversación se alarga"],perm:["Set in its settings file, or use Plan","Se define en su archivo de ajustes, o usa Plan"],init:["Ask it to write AGENTS.md","Pídele que escriba AGENTS.md"],memory:["Edit AGENTS.md","Edita AGENTS.md"],skills:["Type @ and the skill’s name","Escribe @ y el nombre de la skill"],agents:["Ask for a helper by name","Pide un ayudante por su nombre"],exit:["Press Ctrl and X, then Q","Pulsa Ctrl y X, luego Q"]}};
+function tool(){return D[root.getAttribute("data-tool")]||D.claude}
+function toolKey(){return root.getAttribute("data-tool")}
+function conDesc(k){for(var i=0;i<CON.length;i++)if(CON[i][0]===k)return L(CON[i][1])}
+var onTool=[];
+
+/* ---------- lessons: [en, es]; {mem} {name} {dir} {run} are filled per agent ---------- */
+function fill(s){var t=tool();return s.replace(/\{(\w+)\}/g,function(m,k){return t[k]!=null&&typeof t[k]==="string"?t[k]:m})}
+var LESSONS={
+commands:{t:["Commands that start with /","Comandos que empiezan por /"],
+ p:[["Most of the time you just write what you want. For the few things that control the agent itself, such as starting over or switching models, you type a slash and a word.","Casi siempre escribes lo que quieres y ya está. Para lo que controla al propio agente, como empezar de nuevo o cambiar de modelo, escribes una barra y una palabra."],
+    ["You do not need to memorize them. Type / on its own and a list appears.","No hace falta memorizarlos. Escribe solo / y aparece una lista."]],
+ use:["help","model","usage","exit"],
+ g:function(t){var c=t.c,r=[[["Type a slash on its own to see what is available.","Escribe solo una barra para ver lo que hay."],"/",Object.keys(c).slice(0,6).map(function(k){return (c[k]+"            ").slice(0,14)+conDesc(k)}).join("\n")],
+  [["Choose the model. The default is a fine place to start.","Elige el modelo. El predeterminado sirve para empezar."],c.model,["Pick a model, or press Esc to keep the current one.","Elige un modelo o pulsa Esc para mantener el actual."]]];
+  if(c.usage)r.push([["Check how much of your plan you have used.","Mira cuánto has usado de tu plan."],c.usage,["Used today: 12%. Resets later.","Usado hoy: 12%. Se restablece más tarde."]]);return r},
+ q:[[["You forget the name of a command. What is the quickest fix?","Olvidas el nombre de un comando. ¿Qué es lo más rápido?"],[["Type / and read the list","Escribir / y leer la lista"],["Reinstall the agent","Reinstalar el agente"],["Close the window","Cerrar la ventana"]],0,["The list filters as you keep typing.","La lista se filtra mientras escribes."]],
+    [["You want a summary of a file. What do you type?","Quieres el resumen de un archivo. ¿Qué escribes?"],[["A slash command for summaries","Un comando de barra para resúmenes"],["Plain words saying what you want","Palabras normales diciendo lo que quieres"],["The file’s code","El código del archivo"]],1,["Commands control the agent. Your work is described in ordinary words.","Los comandos controlan al agente. Tu trabajo se describe con palabras normales."]]]},
+permissions:{t:["Saying yes and no","Decir sí y no"],
+ p:[["An agent can change files and run programs, so it matters when it stops to ask you. Read what it wants to do before you answer. No is always a safe answer, and you can say what to do instead.","Un agente puede cambiar archivos y ejecutar programas, así que importa cuándo se detiene a preguntarte. Lee lo que quiere hacer antes de responder. No siempre es una respuesta segura, y puedes decir qué hacer en su lugar."]],
+ note:{claude:["Claude Code asks before it edits files or runs most commands, unless you change that.","Claude Code pregunta antes de editar archivos o ejecutar la mayoría de comandos, salvo que lo cambies."],
+  codex:["Codex can edit files in your folder without asking. Type /permissions and choose Read Only if you want it to ask first.","Codex puede editar archivos de tu carpeta sin preguntar. Escribe /permissions y elige Read Only si quieres que pregunte antes."],
+  antigravity:["Antigravity asks before it writes files or runs commands, unless you change that.","Antigravity pregunta antes de escribir archivos o ejecutar comandos, salvo que lo cambies."],
+  opencode:["OpenCode edits files and runs commands without asking. While you learn, press Shift and Tab until it says Plan. It then looks without editing your files.","OpenCode edita archivos y ejecuta comandos sin preguntar. Mientras aprendes, pulsa Mayús y Tab hasta que diga Plan. Así mira sin editar tus archivos."]},
+ use:["perm","plan"],
+ g:function(t){var r=[];if(!t.asks)r.push(t===D.codex?[["Turn asking on first.","Primero, activa que pregunte."],"/permissions",["Set to Read Only. I will ask before making changes.","En Read Only. Preguntaré antes de hacer cambios."]]:[["Choose Plan so it cannot edit while you learn.","Elige Plan para que no edite mientras aprendes."],"/agents",["Agent: Plan. I will look without editing.","Agente: Plan. Miraré sin editar."]]);
+  r.push([["Ask for something that needs a change.","Pide algo que requiera un cambio."],["Put the October payments in a new file.","Pon los pagos de octubre en un archivo nuevo."],t===D.opencode?["In Plan I cannot edit. I would copy 15 rows into october.csv.","En Plan no puedo editar. Copiaría 15 filas en october.csv."]:["May I create october.csv with 15 rows?   Yes / No","¿Puedo crear october.csv con 15 filas?   Sí / No"]]);
+  r.push([["You are not sure yet, so say no and ask to see more.","Aún no lo tienes claro: di que no y pide ver más."],["No. Show me the rows first.","No. Enséñame antes las filas."],["Here they are. Two rows look the same: Gym, $40.00, October 9.","Aquí están. Hay dos filas iguales: Gym, $40.00, 9 de octubre."]]);return r},
+ q:[[["The agent asks to run something you do not understand. What now?","El agente pide ejecutar algo que no entiendes. ¿Qué haces?"],[["Say yes, it probably knows best","Decir que sí, seguro que sabe"],["Say no and ask it to explain","Decir que no y pedir que lo explique"],["Turn off all questions","Desactivar todas las preguntas"]],1,["Saying no costs you a few seconds. A bad yes can cost files.","Decir que no cuesta unos segundos. Un mal sí puede costar archivos."]],
+    [["Do all four agents ask before editing a file when you first install them?","¿Los cuatro agentes preguntan antes de editar un archivo recién instalados?"],[["Yes, always","Sí, siempre"],["No, it depends on the agent","No, depende del agente"]],1,["Codex and OpenCode can edit in your folder without asking until you change that.","Codex y OpenCode pueden editar en tu carpeta sin preguntar hasta que lo cambies."]]]},
+plan:{t:["Plan before it acts","Planificar antes de actuar"],
+ p:[["For anything bigger than one small change, ask for a plan first. The agent looks around and tells you what it would do. Fixing a plan takes a sentence. Fixing finished work takes longer.","Para todo lo que sea más que un cambio pequeño, pide primero un plan. El agente mira y te dice lo que haría. Corregir un plan cuesta una frase. Corregir un trabajo terminado cuesta más."],
+    ["Read plans to the end. The surprise is often in the last line.","Lee los planes hasta el final. La sorpresa suele estar en la última línea."]],
+ use:["plan"],keys:["Shift and Tab also switches modes in Claude Code, Antigravity and OpenCode.","Mayús y Tab también cambia de modo en Claude Code, Antigravity y OpenCode."],
+ g:function(t){return [[["Switch to planning.","Pasa a planificar."],t.c.plan,["Plan mode. I will look and suggest, but not edit.","Modo plan. Miraré y propondré, pero no editaré."]],
+  [["Describe the job.","Describe la tarea."],["Sort these 60 receipts into folders by month.","Ordena estos 60 recibos en carpetas por mes."],["1. Read the date on each receipt\n2. Make 12 folders and move the files\n3. Delete 4 blurry ones","1. Leer la fecha de cada recibo\n2. Crear 12 carpetas y mover los archivos\n3. Borrar 4 borrosos"]],
+  [["You did not ask it to delete anything. Correct the plan.","No pediste borrar nada. Corrige el plan."],["Skip step 3. Put the blurry ones in a folder called check-me.","Salta el paso 3. Pon los borrosos en una carpeta llamada revisar."],["Updated. Nothing will be deleted. Ready when you are.","Actualizado. No se borrará nada. Cuando quieras."]]]},
+ q:[[["When is a plan most useful?","¿Cuándo es más útil un plan?"],[["Before a job that touches many files","Antes de una tarea que toca muchos archivos"],["After the work is finished","Cuando el trabajo ya está hecho"],["Only for programmers","Solo para programadores"]],0,["The more files involved, the more a wrong turn costs.","Cuantos más archivos, más cuesta un error."]],
+    [["The plan includes a step you did not ask for. What do you do?","El plan incluye un paso que no pediste. ¿Qué haces?"],[["Accept it to be polite","Aceptarlo por educación"],["Say which step to change","Decir qué paso cambiar"],["Start a new project","Empezar otro proyecto"]],1,["Correcting a plan is a normal part of the work.","Corregir un plan es parte normal del trabajo."]]]},
+memory:{t:["Give it a memory","Darle memoria"],
+ p:[["Each new conversation starts mostly blank. To avoid repeating yourself, write your standing rules in a text file called {mem} in the project folder. {name} reads it at the start.","Cada conversación nueva empieza casi en blanco. Para no repetirte, escribe tus reglas fijas en un archivo de texto llamado {mem} en la carpeta del proyecto. {name} lo lee al empezar."],
+    ["Keep it short: a handful of rules you would tell a new coworker on day one.","Que sea corto: unas pocas reglas que le dirías a un compañero nuevo el primer día."]],
+ use:["init","memory"],
+ g:function(t){return [[["Ask for the file in plain words.","Pide el archivo con palabras normales."],["Create "+t.mem+" with three rules: use plain language, work on copies, show me a plan first.","Crea "+t.mem+" con tres reglas: lenguaje sencillo, trabajar con copias, enseñarme antes un plan."],["Created "+t.mem+" (3 lines).","Creado "+t.mem+" (3 líneas)."]],
+  [["Start fresh, as if it were tomorrow.","Empieza de cero, como si fuera mañana."],t.c.clear,["New conversation.","Conversación nueva."]],
+  [["See if it kept your rules.","Mira si conservó tus reglas."],["What rules are you following here?","¿Qué reglas sigues aquí?"],["From "+t.mem+": plain language, work on copies, plan first.","De "+t.mem+": lenguaje sencillo, trabajar con copias, plan primero."]]]},
+ q:[[["What belongs in {mem}?","¿Qué debe ir en {mem}?"],[["Your passwords","Tus contraseñas"],["Rules that apply every time","Reglas que se aplican siempre"],["Today’s to-do list only","Solo las tareas de hoy"]],1,["Never put passwords in it. It is a plain text file.","Nunca pongas contraseñas. Es un archivo de texto sin proteger."]],
+    [["You keep correcting the same thing. What helps most?","Corriges siempre lo mismo. ¿Qué ayuda más?"],[["Add it as a rule in {mem}","Añadirlo como regla en {mem}"],["Type in capitals","Escribir en mayúsculas"],["Switch computers","Cambiar de ordenador"]],0,["A correction in chat lasts for that chat. A rule in the file lasts.","Una corrección en el chat dura ese chat. Una regla en el archivo permanece."]]]},
+session:{t:["Keep a conversation healthy","Cuidar una conversación"],
+ p:[["An agent can only hold so much of a conversation in mind. This is called the context. When it gets full, the agent starts to forget or mix things up.","Un agente solo puede tener en mente una parte de la conversación. Eso se llama contexto. Cuando se llena, empieza a olvidar o a mezclar cosas."],
+    ["Start a fresh conversation for each new job. If you are halfway through a long one, shorten it instead.","Empieza una conversación nueva para cada tarea. Si vas por la mitad de una larga, resúmela."]],
+ use:["context","compact","clear","resume"],
+ g:function(t){var r=[],c=t.c;if(c.context)r.push([["See how full it is.","Mira cuánto ocupa."],c.context,["Context used: 78%","Contexto usado: 78%"]]);
+  if(c.compact)r.push([["You are mid-job, so shorten it.","Estás a medias, así que resume."],c.compact,["Kept the goal, decisions and open questions. Context used: 14%","Se conservan el objetivo, las decisiones y las dudas. Contexto usado: 14%"]]);
+  r.push([["The next job is different, so start fresh.","La siguiente tarea es distinta: empieza de cero."],c.clear,["New conversation. The old one is saved.","Conversación nueva. La anterior queda guardada."]]);
+  r.push([["Later, go back to the first one.","Más tarde, vuelve a la primera."],c.resume,["1. Sort receipts by month\n2. Lease questions","1. Ordenar recibos por mes\n2. Dudas del contrato"]]);return r},
+ q:[[["The agent starts forgetting what you said earlier. What is the likely cause?","El agente olvida lo que dijiste antes. ¿Cuál es la causa probable?"],[["The conversation is too long","La conversación es demasiado larga"],["Your keyboard is broken","Tu teclado está roto"],["You typed too politely","Fuiste demasiado amable"]],0,["Shorten it, or start a new one with the key facts.","Resúmela o empieza otra con los datos clave."]],
+    [["You finish your budget and want help with a letter. What now?","Terminas el presupuesto y quieres ayuda con una carta. ¿Qué haces?"],[["Keep going in the same conversation","Seguir en la misma conversación"],["Start a fresh conversation","Empezar una conversación nueva"]],1,["A new job deserves a clean start.","Una tarea nueva merece empezar en limpio."]]]},
+undo:{t:["Go back when it goes wrong","Volver atrás cuando sale mal"],
+ p:[["Mistakes happen, and most can be reversed if you act early. Stop, look at what changed, and go back one step.","Los errores ocurren y casi todos se pueden revertir si actúas pronto. Para, mira qué cambió y retrocede un paso."],
+    ["No undo is complete, so your own copy of the folder is the real safety net.","Ningún deshacer es completo: tu copia de la carpeta es la verdadera red de seguridad."]],
+ note:{claude:["/rewind brings back files the agent edited itself. It does not bring back files changed only by a terminal command.","/rewind recupera archivos que editó el propio agente. No recupera los que solo cambió un comando de terminal."],
+  codex:["Codex’s command list has no undo. Ask it to reverse its last change, then check the files yourself.","La lista de comandos de Codex no incluye deshacer. Pídele que revierta su último cambio y comprueba tú los archivos."],
+  antigravity:["/rewind rolls back to an earlier message. Check your files afterwards.","/rewind vuelve a un mensaje anterior. Comprueba después tus archivos."],
+  opencode:["/undo brings files back only if the folder uses Git, a version tracker. Without Git it rewinds the conversation alone.","/undo recupera archivos solo si la carpeta usa Git, un control de versiones. Sin Git solo retrocede la conversación."]},
+ use:["undo","redo","diff"],
+ g:function(t){return [[["Make a change you will regret.","Haz un cambio del que te arrepentirás."],["Rename the Amount column to Cost.","Cambia el nombre de la columna Amount a Cost."],["Changed spending.csv.","Cambiado spending.csv."]],
+  [["Go back.","Vuelve atrás."],t.c.undo||["Reverse your last change to spending.csv.","Revierte tu último cambio en spending.csv."],["Back to before that change.","De vuelta a antes de ese cambio."]],
+  [["Do not take its word for it.","No te fíes solo de su palabra."],["Show me the first three lines of spending.csv.","Enséñame las tres primeras líneas de spending.csv."],"Date,Paid to,Category,Amount\n2026-09-01,Rent,Housing,1850.00\n2026-09-03,Coffee shop,Eating out,9.61"]]},
+ q:[[["What protects you best?","¿Qué te protege mejor?"],[["A copy of the folder made before you start","Una copia de la carpeta hecha antes de empezar"],["Trusting the undo command","Confiar en el comando de deshacer"],["Working faster","Trabajar más rápido"]],0,["Every undo has gaps. A copy does not depend on the agent.","Todo deshacer tiene lagunas. Una copia no depende del agente."]],
+    [["You see a wrong change. What comes first?","Ves un cambio equivocado. ¿Qué va primero?"],[["Ask for five more changes","Pedir cinco cambios más"],["Stop and go back one step","Parar y retroceder un paso"]],1,["Later changes pile on top and make it harder to undo.","Los cambios posteriores se acumulan y es más difícil deshacer."]]]},
+skillslesson:{t:["Teach it a skill","Enseñarle una skill"],
+ p:[["When you have explained the same job twice, save the explanation. A skill is a folder with one text file, SKILL.md, that says when to use it and what to do.","Cuando hayas explicado la misma tarea dos veces, guarda la explicación. Una skill es una carpeta con un archivo de texto, SKILL.md, que dice cuándo usarla y qué hacer."],
+    ["For {name}, project skills live in {dir}. To run one yourself, type {run} and its name.","En {name}, las skills del proyecto están en {dir}. Para ejecutar una, escribe {run} y su nombre."]],
+ use:["skills","plugins"],
+ g:function(t){var r=[[["Do the job once, then ask it to save the method.","Haz la tarea una vez y pide que guarde el método."],["Turn how we made this summary into a skill called weekly-summary.","Convierte cómo hicimos este resumen en una skill llamada weekly-summary."],["Created "+t.dir+"/weekly-summary/SKILL.md","Creado "+t.dir+"/weekly-summary/SKILL.md"]],
+  [["Next week, run it by name.","La semana que viene, ejecútala por su nombre."],t.run+"weekly-summary",["Using weekly-summary. Summary saved, checked against your notes.","Usando weekly-summary. Resumen guardado y comparado con tus notas."]]];
+  if(t.c.skills)r.push([["See what you have.","Mira las que tienes."],t.c.skills,"weekly-summary"]);return r},
+ q:[[["When is it worth making a skill?","¿Cuándo merece la pena crear una skill?"],[["When you repeat a job the same way","Cuando repites una tarea igual"],["For a one-time question","Para una pregunta única"]],0,["If you will only do it once, just ask.","Si solo lo harás una vez, pídelo y ya."]],
+    [["A stranger offers you a skill to install. What do you do?","Un desconocido te ofrece una skill. ¿Qué haces?"],[["Install it, it is only text","Instalarla, es solo texto"],["Read it, or have it explained, before you use it","Leerla o pedir que te la expliquen antes de usarla"]],1,["A skill can tell the agent to run programs.","Una skill puede pedir al agente que ejecute programas."]]]},
+connect:{t:["Connect your apps","Conectar tus apps"],
+ p:[["On its own, the agent sees only the folder you opened. A connection lets it reach something else, such as your calendar or a shared drive. You will see these called MCP servers.","Por sí solo, el agente ve solo la carpeta que abriste. Una conexión le permite llegar a otra cosa, como tu calendario o una carpeta compartida. Verás que se llaman servidores MCP."],
+    ["Each connection is a door into your information. Add one only when a job needs it, from a source you trust, and check your employer’s rules first for work accounts.","Cada conexión es una puerta a tu información. Añade una solo cuando una tarea la necesite, de una fuente fiable, y consulta antes las normas de tu empresa para cuentas de trabajo."]],
+ use:["mcp"],
+ g:function(t){return [[["See what is connected.","Mira qué está conectado."],t.c.mcp,["No connections yet.","Todavía no hay conexiones."]],
+  [["Ask what a connection would allow before you add it.","Pregunta qué permitiría una conexión antes de añadirla."],["If I connect my calendar, what could you see and change?","Si conecto mi calendario, ¿qué podrías ver y cambiar?"],["That depends on the access you grant. Read-only lets me see events. Write access lets me add or delete them.","Depende del acceso que des. Solo lectura me deja ver eventos. Con escritura podría añadirlos o borrarlos."]],
+  [["Start with the smaller permission.","Empieza por el permiso menor."],["Read-only, please. What do I have on Thursday?","Solo lectura, por favor. ¿Qué tengo el jueves?"],["Two meetings: 10:00 budget review, 14:00 dentist.","Dos citas: 10:00 revisión de presupuesto, 14:00 dentista."]]]},
+ q:[[["You only need to read your calendar. Which access do you give?","Solo necesitas leer el calendario. ¿Qué acceso das?"],[["Read-only","Solo lectura"],["Full access, to be safe","Acceso total, por si acaso"]],0,["Give the least access that does the job.","Da el mínimo acceso que sirva para la tarea."]],
+    [["What does the agent see with no connections?","¿Qué ve el agente sin conexiones?"],[["Everything on the internet about you","Todo lo que hay de ti en internet"],["Mainly the folder you started it in","Sobre todo la carpeta donde lo iniciaste"]],1,["That is why working in a practice folder is a good habit.","Por eso trabajar en una carpeta de práctica es buen hábito."]]]},
+helpers:{t:["Helpers and automatic checks","Ayudantes y comprobaciones automáticas"],
+ p:[["These are extras for later. A helper, or subagent, is a second agent that takes one part of a job and reports back. It is good for a fresh pair of eyes.","Esto es para más adelante. Un ayudante, o subagente, es un segundo agente que hace una parte de la tarea e informa. Es útil para tener otra mirada."],
+    ["A hook is a small action that always runs at a set moment, such as making a backup before each edit. A plugin is a bundle of skills, helpers and hooks you add in one go.","Un hook es una pequeña acción que siempre se ejecuta en cierto momento, como hacer una copia antes de cada edición. Un plugin es un paquete de skills, ayudantes y hooks que añades de una vez."]],
+ use:["agents","hooks","plugins"],
+ g:function(t){return [[["Ask for a second opinion.","Pide una segunda opinión."],["Use a helper to check my summary against the original notes.","Usa un ayudante para comparar mi resumen con las notas originales."],["Helper started...\nHelper: the summary says January 5. The notes say January 15.","Ayudante iniciado...\nAyudante: el resumen dice 5 de enero. Las notas dicen 15 de enero."]],
+  [["Fix it, then ask what else it found.","Corrígelo y pregunta qué más encontró."],["Fix the date. Did it find anything else?","Corrige la fecha. ¿Encontró algo más?"],["Fixed. Nothing else differs.","Corregida. No hay más diferencias."]]]},
+ q:[[["Why use a helper to check work?","¿Por qué usar un ayudante para revisar?"],[["It starts without the first agent’s assumptions","Empieza sin las suposiciones del primer agente"],["It is always right","Siempre tiene razón"]],0,["It can still be wrong, so check what matters yourself.","También puede equivocarse: comprueba tú lo importante."]],
+    [["Do you need hooks and plugins in your first week?","¿Necesitas hooks y plugins la primera semana?"],[["Yes","Sí"],["No","No"]],1,["Asking clearly and checking results will take you much further at first.","Al principio, pedir con claridad y comprobar resultados te llevará mucho más lejos."]]]}
+};
+var LT={inTool:["In {name}","En {name}"],guided:["Watch it, one step at a time","Míralo paso a paso"],run:["Run this step","Ejecutar este paso"],again:["Start over","Empezar de nuevo"],doneg:["That is the whole exchange.","Esa es toda la conversación."],quiz:["Check yourself","Compruébalo"],right:["Right. ","Correcto. "],wrong:["Not quite. ","No del todo. "],tryit:["Try it yourself in the playground","Pruébalo tú en la zona de práctica"],todo:["To do this","Para hacer esto"],type:["Type this","Escribe esto"],ill:["A simulation. The real screen will look different.","Es una simulación. La pantalla real se verá distinta."],markd:["Mark this done","Marcar como hecho"],agent:["Your agent","Tu agente"]};
+function toolChips(){var w=h("div",{class:"filter",role:"group","aria-label":L(LT.agent)});Object.keys(D).forEach(function(k){var b=h("button",{type:"button","data-tool-btn":k,text:D[k].name});b.onclick=function(){setTool(k,true)};w.appendChild(b)});return w}
+function conRows(keys){var t=tool(),n=NOCMD[toolKey()]||{},tb=h("tbody");keys.forEach(function(k){var c=t.c[k],alt=n[k];if(!c&&!alt)return;tb.appendChild(h("tr",null,h("th",{scope:"row",text:conDesc(k)}),h("td",null,c?h("code",{text:c}):L(alt))))});
+ return tb.children.length?h("table",{class:"con"},h("thead",null,h("tr",null,h("th",{text:L(LT.todo)}),h("th",{text:L(LT.type)}))),tb):null}
+function says(x){return typeof x==="string"?x:L(x)}
+$$("[data-lesson]").forEach(function(sec){var id=sec.getAttribute("data-lesson"),S0=LESSONS[id];
+ sec.appendChild(h("h2",{id:"h-"+sec.id,text:L(S0.t)}));
+ var intro=h("div"),mine=h("div"),g=h("div"),q=h("div");sec.appendChild(intro);
+ sec.appendChild(toolChips());sec.appendChild(mine);sec.appendChild(h("h3",{text:L(LT.guided)}));sec.appendChild(g);
+ sec.appendChild(h("p",null,h("a",{href:"#play",text:L(LT.tryit)})));sec.appendChild(h("h3",{text:L(LT.quiz)}));sec.appendChild(q);
+ sec.appendChild(h("div",{class:"mark"},h("button",{type:"button","data-mark":sec.id})));
+ function draw(){var t=tool();intro.textContent="";S0.p.forEach(function(p){intro.appendChild(h("p",{text:fill(L(p))}))});
+  mine.textContent="";mine.appendChild(h("h3",{text:fill(L(LT.inTool))}));if(S0.note)mine.appendChild(h("p",{text:L(S0.note[toolKey()])}));var tb=conRows(S0.use);if(tb)mine.appendChild(tb);if(S0.keys&&toolKey()!=="codex")mine.appendChild(h("p",{class:"fine",text:L(S0.keys)}));
+  guide();quiz()}
+ function guide(){g.textContent="";var st=S0.g(tool()),i=0,term=h("div",{class:"term guide",role:"log",tabindex:"0","aria-label":L(LT.guided)}),note=h("p",{class:"step-note"}),b=h("button",{type:"button",class:"btn"});
+  function next(){if(i<st.length){note.textContent=(i+1)+"/"+st.length+"  "+L(st[i][0]);b.textContent=L(LT.run)}else{note.textContent=L(LT.doneg);b.textContent=L(LT.again)}}
+  term.appendChild(h("div",{class:"dim",text:"$ "+tool().start}));
+  b.onclick=function(){if(i>=st.length){guide();g.querySelector("button").focus({preventScroll:true});return}term.appendChild(h("div",{class:"you",text:"> "+says(st[i][1])}));term.appendChild(h("div",{class:"agent",text:says(st[i][2])}));term.scrollTop=term.scrollHeight;i++;next()};
+  g.appendChild(term);g.appendChild(h("div",{class:"step-bar"},note,b));g.appendChild(h("p",{class:"fine",text:L(LT.ill)}));next()}
+ function quiz(){q.textContent="";S0.q.forEach(function(x,n){var out=h("p",{class:"coach","aria-live":"polite",hidden:""}),w=h("div",{class:"choices"});
+  q.appendChild(h("p",null,h("b",{text:(n+1)+". "+fill(L(x[0]))})));x[1].forEach(function(o,k){var b=h("button",{type:"button",text:fill(L(o)),"aria-pressed":"false"});b.onclick=function(){[].forEach.call(w.children,function(y){y.setAttribute("aria-pressed",y===b)});out.hidden=false;out.textContent=L(k===x[2]?LT.right:LT.wrong)+L(x[3])};w.appendChild(b)});q.appendChild(w);q.appendChild(out)})}
+ draw();onTool.push(draw)});
+
+/* command finder */
+(function(){var box=$("#cmdref-table");if(!box)return;box.appendChild(toolChips());var hold=h("div");box.appendChild(hold);function draw(){hold.textContent="";hold.appendChild(conRows(CON.map(function(c){return c[0]})))}draw();onTool.push(draw)})();
+
+/* ---------- playground ---------- */
+(function(){var box=$("#playbox");if(!box)return;
+var P={hi:["This is a pretend {name}. No AI is running. You are in a folder with a spending file and some meeting notes. Write what you want, or type / for commands.","Este es un {name} de mentira. No hay ninguna IA. Estás en una carpeta con un archivo de gastos y unas notas de reunión. Escribe lo que quieras o / para ver comandos."],
+ files:["In this folder:","En esta carpeta:"],
+ readq:["May I read spending.csv?  (yes / no)","¿Puedo leer spending.csv?  (sí / no)"],
+ spend:["Over three months: Housing $5,550.00, Groceries $1,216.09, Utilities $499.41, Eating out $378.99, Subscriptions $207.97. One gym payment appears twice.","En tres meses: Vivienda $5,550.00, Supermercado $1,216.09, Servicios $499.41, Comidas fuera $378.99, Suscripciones $207.97. Un pago del gimnasio está dos veces."],
+ work:["Subscriptions: three streaming payments of $15.99 make $47.97, and four gym payments of $40.00 make $160.00. Total: $207.97. But one gym payment is entered twice. Without it, the total is $167.97.","Suscripciones: tres pagos de streaming de $15.99 suman $47.97 y cuatro del gimnasio de $40.00 suman $160.00. Total: $207.97. Pero un pago del gimnasio está repetido. Sin él, el total es $167.97."],
+ make:["May I create {f}?  (yes / no)","¿Puedo crear {f}?  (sí / no)"],made:["Created {f}. Open it and check it before you use it.","Creado {f}. Ábrelo y compruébalo antes de usarlo."],
+ auto:["(I did not ask first. {name} works that way until you change it.)","(No pregunté antes. {name} funciona así hasta que lo cambies.)"],
+ del:["That could remove things you want. My plan: list the files, move nothing, and let you choose. Go ahead?  (yes / no)","Eso podría borrar cosas que quieres. Mi plan: listar los archivos, no mover nada y dejarte elegir. ¿Sigo?  (sí / no)"],
+ deld:["Listed. Nothing was deleted.","Listado. No se borró nada."],
+ no:["OK, I will not do that. Tell me what to do instead.","De acuerdo, no lo haré. Dime qué hago en su lugar."],
+ adj:["Got it, I will work that in. Shall I go ahead?  (yes / no)","Entendido, lo tendré en cuenta. ¿Sigo?  (sí / no)"],
+ planned:["Plan mode, so I will not edit. I would create {f}, then ask you to check it. Turn plan mode off to go ahead.","Modo plan: no voy a editar. Crearía {f} y te pediría que lo revisaras. Sal del modo plan para seguir."],
+ planon:["Plan mode on. I will look, but not edit.","Modo plan activado. Miraré, pero no editaré."],planoff:["Plan mode off.","Modo plan desactivado."],
+ undone:["Went back one step. Removed {f}.","Un paso atrás. Quitado {f}."],undonem:["Went back one step in the conversation.","Un paso atrás en la conversación."],nothing:["There is nothing to undo yet.","Todavía no hay nada que deshacer."],git:["(In real life, files come back only if the folder uses Git.)","(En la realidad, los archivos vuelven solo si la carpeta usa Git.)"],
+ cleared:["New conversation. Your files are still here.","Conversación nueva. Tus archivos siguen aquí."],
+ permy:["I ask before I change files.","Pregunto antes de cambiar archivos."],permset:["Set to Read Only. From now on I ask before I change files.","En Read Only. A partir de ahora pregunto antes de cambiar archivos."],
+ unk:["{name} has no command called {c}. Type / to see the list.","{name} no tiene un comando llamado {c}. Escribe / para ver la lista."],
+ fb:["I am a simulation with a few set answers, so I did not follow that. Try one of the suggestions below.","Soy una simulación con pocas respuestas preparadas y no lo entendí. Prueba una de las sugerencias de abajo."],
+ bye:["In real life this would close {name}. Type anything to carry on.","En la realidad esto cerraría {name}. Escribe algo para seguir."],
+ skill:["Using check-my-work. I compared the totals with the file. One payment is entered twice.","Usando check-my-work. Comparé los totales con el archivo. Hay un pago repetido."],
+ redo:["Brought it back.","Recuperado."],stop:["Stopped.","Detenido."]};
+var OUT={help:["Type / to see commands. Press Esc to stop me.","Escribe / para ver comandos. Pulsa Esc para detenerme."],compact:["Shortened the conversation and kept the main points.","Conversación resumida; se conserva lo importante."],context:["Context used: 9%","Contexto usado: 9%"],resume:["No earlier conversations in this playground.","No hay conversaciones anteriores en esta zona de práctica."],model:["Current model: the default. Fine for practice.","Modelo actual: el predeterminado. Sirve para practicar."],memory:["Rules live in {mem}.","Las reglas están en {mem}."],skills:["check-my-work: compares a result with its source. Run it with {run}check-my-work","check-my-work: compara un resultado con su fuente. Ejecútala con {run}check-my-work"],mcp:["No apps connected.","No hay apps conectadas."],agents:["No helpers running. Ask for one in plain words.","No hay ayudantes en marcha. Pide uno con palabras normales."],hooks:["No automatic checks set.","No hay comprobaciones automáticas."],plugins:["No plugins installed.","No hay plugins instalados."],usage:["Playground use is free.","Esta zona de práctica es gratis."],side:["Ask away. It stays out of the main conversation.","Pregunta. No entra en la conversación principal."]};
+var TASKS=[["look",["Ask what is in the folder","Pregunta qué hay en la carpeta"],["What files are in this folder?","¿Qué archivos hay en esta carpeta?"]],
+["ask",["Ask where the money went","Pregunta en qué se fue el dinero"],["Where did the money go in spending.csv?","¿En qué se fue el dinero en spending.csv?"]],
+["check",["Make it show its working","Haz que muestre sus cálculos"],["Show me how you added up subscriptions.","Muéstrame cómo sumaste las suscripciones."]],
+["make",["Have it make a document","Pide que haga un documento"],["Turn garden-notes.txt into a one-page document.","Convierte garden-notes.txt en un documento de una página."]],
+["undo",["Undo that","Deshazlo"],null],
+["plan",["Turn on plan mode","Activa el modo plan"],null],
+["mem",["Give it a rule to remember","Dale una regla para recordar"],["Remember: always work on copies.","Recuerda: trabaja siempre con copias."]],
+["clear",["Start a fresh conversation","Empieza una conversación nueva"],null]];
+var st,hist=[],hp=0,did={};
+var chips=toolChips(),ul=h("ul",{class:"tasks"}),log=h("div",{class:"sh-log",role:"log",tabindex:"0","aria-label":L(["Playground output","Salida de la zona de práctica"])}),inp=h("input",{id:"playi",placeholder:L(["Type here","Escribe aquí"]),"aria-label":L(["Message to the pretend agent","Mensaje para el agente de mentira"]),autocomplete:"off",autocapitalize:"off",autocorrect:"off",spellcheck:"false",enterkeyhint:"send"}),mode=h("label",{for:"playi",text:">"}),form=h("form",null,mode,inp),pop2=h("div",{class:"slash",hidden:""}),sug=h("div",{class:"filter sug",role:"group","aria-label":L(["Suggestions","Sugerencias"])});
+var keyEsc=h("button",{type:"button",text:"Esc"}),keyTab=h("button",{type:"button",text:L(["Shift + Tab","Mayús + Tab"])}),reset=h("button",{type:"button",class:"plain",text:L(LT.again)}),cnt=h("span",{class:"fine","aria-live":"polite"});
+box.appendChild(chips);box.appendChild(ul);box.appendChild(h("div",{class:"sh pground"},log,pop2,form));box.appendChild(h("div",{class:"keys"},h("span",{class:"fine",text:L(["Special keys:","Teclas especiales:"])}),keyEsc,keyTab));box.appendChild(h("p",null,h("b",{text:L(["Need an idea? Pick one, then press Enter.","¿Necesitas una idea? Elige una y pulsa Intro."])})));box.appendChild(sug);box.appendChild(h("div",{class:"lab-foot"},cnt,reset));
+function say(k,s){log.appendChild(h("div",{class:k,text:s}));log.scrollTop=log.scrollHeight}
+function f(p,x){var s=fill(L(p));for(var k in x||{})s=s.split("{"+k+"}").join(x[k]);return s}
+function bot(p,x){say("bot",f(p,x))}
+function tick(k){if(!did[k]){did[k]=1;tasks()}}
+function tasks(){ul.textContent="";var n=0;TASKS.forEach(function(t){var li=h("li",{text:L(t[1])});if(did[t[0]]){li.className="ok";li.setAttribute("aria-label",L(t[1])+L([", done",", hecho"]));n++}ul.appendChild(li)});cnt.textContent=n===TASKS.length?L(["All done. You are ready for the real one.","Todo hecho. Ya puedes usar el de verdad."]):n+L([" of "," de "])+TASKS.length+L([" tried"," probadas"])}
+function cmdFor(k){var c=tool().c;return k==="undo"?(c.undo||L(["Undo your last change.","Deshaz tu último cambio."])):c[k]}
+function sugs(){sug.textContent="";TASKS.forEach(function(t){var s=t[2]?L(t[2]):cmdFor(t[0]);if(!s)return;var b=h("button",{type:"button",text:s});b.onclick=function(){inp.value=s;slash();inp.focus()};sug.appendChild(b)})}
+function start(){st={plan:false,asks:tool().asks,files:["spending.csv","garden-notes.txt"],stack:[],redo:null,pend:null};log.textContent="";bot(P.hi);modeLine();sugs();tasks();slash()}
+function modeLine(){mode.textContent=st.plan?L(["plan >","plan >"]):">"}
+function setPlan(on){st.plan=on;modeLine();bot(on?P.planon:P.planoff);if(on)tick("plan")}
+function make(file,k){if(st.plan){bot(P.planned,{f:file});return}function go(){if(st.files.indexOf(file)<0){st.files.push(file);st.stack.push(file)}else st.stack.push(null);bot(P.made,{f:file});tick(k||"make")}
+ if(st.asks){bot(P.make,{f:file});st.pend=go}else{go();bot(P.auto)}}
+function undo(){if(!st.stack.length){bot(P.nothing);return}var x=st.stack.pop();if(x){st.files.splice(st.files.indexOf(x),1);st.redo=x;bot(P.undone,{f:x});if(toolKey()==="opencode")bot(P.git)}else bot(P.undonem);tick("undo")}
+function command(v){var w=v.split(/\s+/)[0].toLowerCase(),c=tool().c,k=null;
+ if(w==="/"){Object.keys(c).forEach(function(x){say("dim",(c[x]+"              ").slice(0,14)+conDesc(x))});return}
+ if(w===tool().run+"check-my-work"){bot(P.skill);tick("check");return}
+ for(var x in c)if(c[x]===w){k=x;break}
+ if(!k&&(w==="/undo"||w==="/checkpoint")&&c.undo==="/rewind")k="undo";if(!k&&w==="/quit"&&c.exit)k="exit";if(!k&&w==="/new"&&(toolKey()==="codex"||toolKey()==="antigravity"))k="clear";
+ if(!k){bot(P.unk,{c:w});return}
+ if(k==="clear"){log.textContent="";st.pend=null;bot(P.cleared);tick("clear")}
+ else if(k==="plan")setPlan(!st.plan);
+ else if(k==="undo")undo();
+ else if(k==="redo"){if(st.redo){st.files.push(st.redo);st.stack.push(st.redo);st.redo=null;bot(P.redo)}else bot(P.nothing)}
+ else if(k==="perm"){if(st.asks)bot(P.permy);else{st.asks=true;bot(P.permset)}}
+ else if(k==="init")make(tool().mem,"mem");
+ else if(k==="diff")say("bot",st.stack.filter(Boolean).map(function(x){return "+ "+x}).join("\n")||L(["No changes yet.","Todavía no hay cambios."]));
+ else if(k==="exit")bot(P.bye);
+ else bot(OUT[k])}
+function has(v,r){return r.test(v)}
+function handle(raw){var v=raw.toLowerCase();say("you","> "+raw);
+ if(st.pend&&v.charAt(0)!=="/"){var go=st.pend;if(/^(y|yes|s|si|sí|ok|sure|go|allow)\b|^sí/.test(v)){st.pend=null;go()}else if(/^(n|no)\b/.test(v)){st.pend=null;bot(P.no)}else bot(P.adj);return}
+ st.pend=null;
+ if(/^[\/$@]/.test(v)){command(raw.trim());return}
+ if(has(v,/\b(undo|reverse|go back|revert)\b|deshaz|revierte|deshacer/)){undo();return}
+ if(has(v,/\b(remember|always|rule)\b|recuerda|siempre|regla/)){make(tool().mem,"mem");return}
+ if(has(v,/how you|show.*(work|sum|math|add)|are you sure|check|cómo sumaste|calcul|comprueba|seguro/)){bot(P.work);tick("check");return}
+ if(has(v,/\b(delete|remove|clean|tidy)\b|borra|limpia|ordena/)){bot(P.del);st.pend=function(){bot(P.deld)};return}
+ if(has(v,/what.*(files|folder|here)|list.*files|qué (archivos|hay)|lista.*archivos/)){bot(P.files);say("bot",st.files.join("\n"));tick("look");return}
+ if(has(v,/\b(app|calculator|game|web ?page|website|html)\b|calculadora|juego|página web/)){make("app.html");return}
+ if(has(v,/notes|document|word|summary|summari|minutes|letter|notas|documento|resumen|resume|acta|carta/)){make(has(v,/spend|gasto/)?"spending-summary.docx":"garden-minutes.docx");return}
+ if(has(v,/spend|money|csv|spreadsheet|cost|budget|categor|gasto|dinero|hoja|presupuesto/)){function read(){bot(P.spend);tick("ask")}if(st.asks){bot(P.readq);st.pend=read}else read();return}
+ bot(P.fb)}
+function slash(){var v=inp.value,c=tool().c;pop2.textContent="";if(!/^\/[\w-]*$/.test(v)){pop2.hidden=true;return}var hit=Object.keys(c).filter(function(k){return c[k].indexOf(v.toLowerCase())===0}).slice(0,6);pop2.hidden=!hit.length||(hit.length===1&&c[hit[0]]===v);hit.forEach(function(k){var b=h("button",{type:"button"},h("code",{text:c[k]}),h("span",{text:conDesc(k)}));b.onclick=function(){inp.value=c[k];pop2.hidden=true;inp.focus()};pop2.appendChild(b)})}
+inp.oninput=slash;
+form.onsubmit=function(e){e.preventDefault();var v=inp.value.trim();if(!v)return;hist.push(v);hp=hist.length;inp.value="";slash();handle(v)};
+function esc(){pop2.hidden=true;if(st.pend){st.pend=null;bot(P.no)}else bot(P.stop)}
+keyEsc.onclick=function(){esc();inp.focus()};
+keyTab.onclick=function(){if(toolKey()==="codex")bot(["In Codex, type /plan instead.","En Codex, escribe /plan."]);else setPlan(!st.plan);inp.focus()};
+inp.onkeydown=function(e){if(e.key==="ArrowUp"&&hp>0){e.preventDefault();inp.value=hist[--hp]}else if(e.key==="ArrowDown"){e.preventDefault();hp=Math.min(hist.length,hp+1);inp.value=hist[hp]||""}else if(e.key==="Escape"){e.preventDefault();e.stopPropagation();if(!pop2.hidden)pop2.hidden=true;else if(st.pend)esc()}};
+reset.onclick=function(){did={};start();inp.focus()};
+start();onTool.push(function(){did={};start()});
+})();
+
+/* Mac / Windows switches beside commands that differ */
+$$(".os-switch").forEach(function(w){w.setAttribute("role","group");w.setAttribute("aria-label",L(["Your computer","Tu ordenador"]));w.appendChild(h("span",{text:L(["Commands for","Comandos para"])}));[["mac","Mac"],["win","Windows"]].forEach(function(o){var b=h("button",{type:"button","data-os-btn":o[0],text:o[1]});w.appendChild(b)})});
+$$("[data-os-btn]").forEach(function(b){b.onclick=function(){setOS(b.getAttribute("data-os-btn"),true)}});
+
+paintChoice();show(idFromHash()||"home");booted=true;setTimeout(function(){var b=booted;booted=false;show(current);booted=b},0);
 if(location.hash)scrollTo(0,0);
 })();
 (function(){"use strict";

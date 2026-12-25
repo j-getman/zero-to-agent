@@ -19,6 +19,9 @@ The fonts (Atkinson Hyperlegible, SIL Open Font License) are built into the page
 ## Privacy
 The page has no analytics, cookies, accounts or external scripts, and it sends nothing anywhere. Progress and settings are saved only in the reader's own browser. The web host may keep its usual server logs, and the sites linked from the page have their own policies.
 
+## Credits
+Lesson topics draw on [claude-howto](https://github.com/luongnv89/claude-howto) by luongnv89 (MIT). The learn-and-playground format was inspired by [claude.nagdy.me](https://claude.nagdy.me/). The wording and code here are original.
+
 ## Not yet verified
 The install steps have not been run on a real Mac or Windows computer, the Spanish text has not been reviewed by a native speaker, and no beginners have tested the page.
 
