@@ -402,6 +402,23 @@ h1{font-size:clamp(2.5rem,6.5vw,4.3rem);line-height:1.04;font-weight:800}
 @media (max-width:900px){#rail{display:none}}
 @media (max-width:620px){.dots2{width:100%;margin:2px 0 0}.dots2 i{flex:1}}
 @media print{#trail{display:none!important}}
+
+/* feedback */
+.fb{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:22px 24px;display:grid;gap:8px;margin:20px 0}
+.fb fieldset{border:0;padding:0;margin:0 0 6px;min-width:0}.fb legend,.fb>label:not(.check){font-weight:700;padding:0;margin:8px 0 2px}.fb legend{margin-bottom:8px}
+.fb textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:8px;padding:12px 14px;width:100%;resize:vertical}
+.fb pre{margin:0;background:var(--tint);border-radius:8px;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;font:400 .95rem/1.55 "AHM",ui-monospace,monospace}
+.fb h3{margin:14px 0 2px}.fb p{margin:0}.fb-go{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 4px}.fb-go .btn{margin:0;text-decoration:none;display:inline-flex;align-items:center}
+@media (max-width:620px){.fb{padding:18px 16px}.fb-go .btn{flex:1 1 100%;justify-content:center}}
+
+/* the terminal leads the page */
+.lead1{font-size:1.15rem;color:var(--soft);margin:0 0 16px;max-width:44em}
+.herochips{margin:0 0 12px}.playrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 14px}.playrow .herochips{margin:0}.playrow #playpick{flex:1 1 210px;width:auto;margin:0;max-width:none}
+.stagebox .tw,.lab .tw{box-shadow:10px 10px 0 #f26a2e;margin-bottom:24px}
+.stagebox .sh-log,.lab .sh-log{height:clamp(13rem,calc(100vh - 535px),28rem)}
+.stagebox .step-bar{padding:12px 16px}.lab{margin-top:4px}.lab .tasks{margin-top:4px}
+@media (max-width:620px){.stagebox .tw,.lab .tw{box-shadow:5px 5px 0 #f26a2e}.stagebox .sh-log,.lab .sh-log{height:15rem}}
+@media print{.stagebox .tw,.lab .tw{box-shadow:none}}
 </style>
 </head>
 <body>
@@ -412,7 +429,7 @@ h1{font-size:clamp(2.5rem,6.5vw,4.3rem);line-height:1.04;font-weight:800}
 <nav class="tabs2" aria-label="Main"><a href="#learn" data-tab="learn">Learn</a><a href="#setup" data-tab="setup">Set up</a></nav>
 <div class="tools"><button type="button" class="icon" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/><g class="sun"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M18.700 5.300l-1.800 1.800M7.100 16.900l-1.800 1.800"/></g></svg></button>
 <div class="dots"><button type="button" class="icon" id="more-btn" aria-label="More options" aria-expanded="false" aria-controls="more-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="dot"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></g></svg></button>
-<div id="more-menu" class="pop" hidden><a id="lang" href="es.html" lang="es" hreflang="es">Español</a><a href="#stuck">I’m stuck</a><button type="button" id="print">Print this guide</button><label><input type="checkbox" id="all"> <span>Show everything on one page</span></label></div></div>
+<div id="more-menu" class="pop" hidden><a href="#stuck">I’m stuck</a><a href="#feedback">Give feedback</a><button type="button" id="print">Print this guide</button><label><input type="checkbox" id="all"> <span>Show everything on one page</span></label></div></div>
 </div>
 </header>
 <div class="shell">
@@ -618,7 +635,7 @@ h1{font-size:clamp(2.5rem,6.5vw,4.3rem);line-height:1.04;font-weight:800}
 <section id="l-workflows" data-lesson="workflows" aria-labelledby="h-l-workflows"></section>
 <section id="play" aria-labelledby="h-play">
 <h2 id="h-play">Playground</h2>
-<p>Type to a pretend agent as you would to a real one, or pick a lesson and work through it here. Nothing is sent anywhere and there are no real files.</p>
+<p class="lead1">Type to a pretend agent as you would to a real one. Nothing is sent anywhere, and there are no real files.</p>
 <div id="playbox"></div>
 <div class="mark"><button type="button" data-mark="play"></button><span>Done when you have tried a few things from the list.</span></div>
 </section>
@@ -674,19 +691,19 @@ h1{font-size:clamp(2.5rem,6.5vw,4.3rem);line-height:1.04;font-weight:800}
 </section>
 <section id="t-commands" aria-labelledby="h-t-commands">
 <h2 id="h-t-commands">Terminal basics: eight commands</h2>
-<p>The terminal is a text window where you type instructions to your computer. Agents work in this window, so a few basics make everything later feel familiar.</p>
-<div class="os-switch"></div><div class="note"><p><b>To open it:</b> <span class="os" data-os="mac">press <kbd>Cmd</kbd>+<kbd>Space</kbd>, type Terminal, and press <kbd>Enter</kbd>.</span><span class="os" data-os="win">press <kbd>Win</kbd>+<kbd>X</kbd> and choose Windows PowerShell. Windows 11 may label it Terminal.</span></p></div>
-<p>These work the same on a Mac and in Windows PowerShell.</p>
-<table class="cmds"><thead><tr><th>To do this</th><th>Type this</th></tr></thead><tbody id="cmds"></tbody></table>
+<p class="lead1">The terminal is a text window where you type instructions to your computer. This one is pretend, so nothing you type touches your real files.</p>
 <div class="lab">
-<h3>Try them here</h3>
-<p>This is a pretend computer inside the page. Nothing you type touches your real files. Work through the tasks in any order, and type <code>help</code> if you get stuck.</p>
-<ul class="tasks" id="tasks"></ul>
 <div class="tw" id="sh"><div class="tbar"><span>Practice terminal</span></div><div class="sh-log" id="log" role="log" aria-label="Practice terminal output"></div>
 <form id="shf"><label for="shi" id="shp"></label><input id="shi" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></form></div>
+<ul class="tasks" id="tasks"></ul>
 <div class="lab-foot"><span class="fine" id="taskcount" aria-live="polite"></span><button type="button" class="plain" id="reset">Start over</button></div>
 </div>
 <p>Press <kbd>Tab</kbd> to finish a name for you, and the up arrow to bring back your last command.</p>
+<h3>The eight commands</h3>
+<p>Agents work in this window, so knowing a few basics makes everything later feel familiar.</p>
+<div class="os-switch"></div><div class="note"><p><b>To open it:</b> <span class="os" data-os="mac">press <kbd>Cmd</kbd>+<kbd>Space</kbd>, type Terminal, and press <kbd>Enter</kbd>.</span><span class="os" data-os="win">press <kbd>Win</kbd>+<kbd>X</kbd> and choose Windows PowerShell. Windows 11 may label it Terminal.</span></p></div>
+<p>These work the same on a Mac and in Windows PowerShell.</p>
+<table class="cmds"><thead><tr><th>To do this</th><th>Type this</th></tr></thead><tbody id="cmds"></tbody></table>
 <p>To go deeper, watch Traversy Media’s <a href="https://classcentral.com/course/youtube-command-line-crash-course-for-beginners-terminal-commands-109096">Command Line Crash Course for Beginners</a> (about 45 minutes) or read freeCodeCamp’s <a href="https://www.freecodecamp.org/news/command-line-basics-for-beginners">Command Line Basics for Beginners</a>.</p>
 
 
@@ -696,6 +713,7 @@ h1{font-size:clamp(2.5rem,6.5vw,4.3rem);line-height:1.04;font-weight:800}
 <h2 id="h-stuck">I’m stuck</h2>
 <p>Choose the closest match to what you see.</p>
 <div id="help"></div>
+<p>Nothing here helped? <a href="#feedback">Write down where you got stuck</a> so the guide can be fixed.</p>
 </section>
 <section id="ask" aria-labelledby="h-ask">
 <h2 id="h-ask">Ask for what you want</h2>
@@ -761,8 +779,25 @@ h1{font-size:clamp(2.5rem,6.5vw,4.3rem);line-height:1.04;font-weight:800}
 
 
 </section>
+<section id="feedback" aria-labelledby="h-feedback">
+<h2 id="h-feedback">Give feedback</h2>
+<p>Write a note here, then send it yourself to the person who shared this guide with you. <b>This page does not send, save or see what you write.</b></p>
+<div class="fb">
+<fieldset><legend>What is it about?</legend><div class="filter" id="fb-kind" role="group" aria-label="What is it about?"><button type="button" aria-pressed="true">I got confused</button><button type="button" aria-pressed="false">Something is wrong</button><button type="button" aria-pressed="false">It worked well</button><button type="button" aria-pressed="false">I have an idea</button></div></fieldset>
+<label for="fb-page">Which page?</label><select id="fb-page"></select>
+<label for="fb-text">What happened?</label><textarea id="fb-text" rows="5" aria-describedby="fb-tip" placeholder="I expected… but I saw…"></textarea>
+<p class="fine" id="fb-tip">Leave out passwords, codes, account numbers and anything private from work.</p>
+<label class="check"><input type="checkbox" id="fb-extra" checked> <span>Add which computer and agent I chose on this page</span></label>
+<h3>Your note</h3>
+<pre id="fb-note" tabindex="0" aria-label="Your note"></pre>
+<p class="coach" id="fb-warn" role="alert" hidden></p>
+<div class="fb-go"><button type="button" class="btn" id="fb-copy">Copy my note</button><a class="btn alt" id="fb-mail" href="mailto:">Open it in my email</a></div>
+<p class="fine">The email opens with no address filled in, so you choose who gets it. If you would rather text it, copy it instead.</p>
+</div>
+<p id="fb-back"></p>
+</section>
 <div class="pager" id="pager"></div>
-<footer><p>Last checked December 24, 2026. Agents, plans and install commands change often, so trust the maker’s page if a screen differs from this guide.</p><p>Free to copy, change and share under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. No credit needed. The embedded Atkinson Hyperlegible fonts keep their own open font license.</p></footer>
+<footer><p>Something confusing or wrong? <a href="#feedback">Give feedback</a>.</p><p>Last checked December 24, 2026. Agents, plans and install commands change often, so trust the maker’s page if a screen differs from this guide.</p><p>Free to copy, change and share under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. No credit needed. The embedded Atkinson Hyperlegible fonts keep their own open font license.</p></footer>
 </main>
 </div>
 <p class="sr" id="said" aria-live="polite"></p>
@@ -789,7 +824,7 @@ function setTool(v,save){root.setAttribute("data-tool",v);$("#tool").value=v;if(
 function paintChoice(){$$("[data-tool-btn]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-tool-btn")===root.getAttribute("data-tool"))});$$("[data-os-btn]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-os-btn")===root.getAttribute("data-os"))});var w=$("#showing");if(w)w.textContent=L(["Your steps: ","Tus pasos: "])+$("#tool").selectedOptions[0].textContent+L([" on "," en "])+(root.getAttribute("data-os")==="win"?"Windows":"Mac")}
 $$("[data-tool-btn]").forEach(function(b){b.onclick=function(){setTool(b.getAttribute("data-tool-btn"),true)}});
 $("#tool").onchange=function(){setTool(this.value,true)};
-function setOS(v,save){root.setAttribute("data-os",v);if(save)store.set("z2a-os",v);paintChoice()}
+function setOS(v,save){root.setAttribute("data-os",v);if(save)store.set("z2a-os",v);paintChoice();if(onTool&&fbFrom)$("#fb-extra").onchange()}
 setTool(store.get("z2a-tool","claude"),false);
 setOS(store.get("z2a-os",/Win/i.test(navigator.platform||"")?"win":"mac"),false);
 var th=store.get("z2a-theme",null);if(th)root.setAttribute("data-theme",th);
@@ -809,21 +844,21 @@ var sections=$$("main > section"),links=$$("#nav a[href^='#']"),path="learn";
 var PATHS={};$$("#nav [data-path]").forEach(function(d){PATHS[d.getAttribute("data-path")]=[].map.call(d.querySelectorAll("a[href^='#']"),function(a){return a.hash.slice(1)})});
 var ids=sections.map(function(x){return x.id});
 function nameOf(id){if(id==="home")return L(T.home);var a=$('#nav a[href="#'+id+'"]');return a?a.textContent:id}
-var current="home",booted=false;
+var current="home",booted=false,fbFrom=null;
 function idFromHash(){var x=location.hash.slice(1);if(x==="terminal")x="t-practice";return ids.indexOf(x)>-1?x:null}
 function show(id){
- current=id;var all=root.classList.contains("all");
+ var prev=current;current=id;var all=root.classList.contains("all");
  sections.forEach(function(s){s.hidden=!all&&s.id!==id});
  links.forEach(function(a){if(a.hash==="#"+id)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
- $("#lang").href=(LANG==="es"?"index.html":"es.html")+(id==="home"?"":"#"+id);
  sections.forEach(function(s){var up=!all&&s.id===id&&id!=="home";[].forEach.call(s.querySelectorAll("h2,h3,h4"),function(t){if(up)t.setAttribute("aria-level",+t.tagName[1]-1);else t.removeAttribute("aria-level")})});
  root.classList.toggle("landing",!all&&id==="home");
- if(id!=="home"&&PATHS[path].indexOf(id)<0)path=PATHS.setup.indexOf(id)>-1?"setup":"learn";
+ if(id==="feedback"&&prev!=="feedback"&&fbFrom)fbFrom(prev);
+ if(id!=="home"&&id!=="feedback"&&PATHS[path].indexOf(id)<0)path=PATHS.setup.indexOf(id)>-1?"setup":"learn";
  $$("#nav [data-path]").forEach(function(d){d.hidden=d.getAttribute("data-path")!==path});
  $$("[data-tab]").forEach(function(a){if(id!=="home"&&a.getAttribute("data-tab")===path)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
  progress();trail(id,all);
  var p=$("#pager");p.textContent="";var order=PATHS[path],i=order.indexOf(id);
- if(!all&&id!=="home"){if(i>0)p.appendChild(h("a",{href:"#"+order[i-1],text:L(T.prev)+nameOf(order[i-1])}));if(i<order.length-1)p.appendChild(h("a",{class:"next",href:"#"+order[i+1],text:L(T.next)+nameOf(order[i+1])}));else if(path==="learn")p.appendChild(h("a",{class:"next",href:"#setup",text:L(["Ready? Go to Set up","¿Listo? Ir a Instalar"])}))}
+ if(!all&&i>-1){if(i>0)p.appendChild(h("a",{href:"#"+order[i-1],text:L(T.prev)+nameOf(order[i-1])}));if(i<order.length-1)p.appendChild(h("a",{class:"next",href:"#"+order[i+1],text:L(T.next)+nameOf(order[i+1])}));else if(path==="learn")p.appendChild(h("a",{class:"next",href:"#setup",text:L(["Ready? Go to Set up","¿Listo? Ir a Instalar"])}))}
  menu(false);
  if(booted){if(all)document.getElementById(id).scrollIntoView();else scrollTo(0,0);$("#main").focus({preventScroll:true})}
 }
@@ -1636,20 +1671,21 @@ reset.onclick=function(){did={};start();if(opt.onTick)opt.onTick(did);if(opt.onR
 return {load:function(s){script=s&&s.length?s:null;start()},put:function(v){inp.value=v;slash();inp.focus()},clearTicks:function(){did={}}}}
 
 /* ---------- lesson pages ---------- */
+var LEAD={commands:"Type a slash to control the agent itself. Everything else, just say in plain words.",permissions:"Practice reading a request and turning it down.",plan:"Ask for a plan, then fix it before anything happens.",memory:"Write a few standing rules once, so you never repeat them.",session:"Shorten a long conversation, or start a new one, before the agent gets muddled.",undo:"Make a change you regret, then take it back.",skillslesson:"Save a method that worked and run it again by name.",connect:"Let the agent reach a calendar or shared drive without giving away too much.",helpers:"Send a second agent to check the first one’s work.",checks:"Two words you will run into: hooks and plugins. You can skip this one for now.",workflows:"Pick a job and type your way through it from the first question to the saved file."};
 var loadInPlay=null;
 function titled(id){return L(LESSONS[id].t)}
 $$("[data-lesson]").forEach(function(sec){var id=sec.getAttribute("data-lesson"),S0=LESSONS[id],flow=0;
  sec.appendChild(h("h2",{id:"h-"+sec.id,text:titled(id)}));
- var intro=h("div"),chips=toolChips(),mine=h("div"),g=h("div"),q=h("div");sec.appendChild(intro);
- sec.appendChild(h("p",{class:"pick-label",text:L(LT.agent)}));sec.appendChild(chips);sec.appendChild(mine);sec.appendChild(h("h3",{text:L(["Now you try","Ahora tú"])}));
- var how=h("p",{text:L(["Type the message yourself, or have it typed for you. You can go off script at any time.","Escribe tú el mensaje o deja que se escriba solo. Puedes salirte del guion cuando quieras."])});sec.appendChild(how);
- if(S0.flows){var fc=h("div",{class:"filter",role:"group","aria-label":L(["Choose a job","Elige una tarea"])});S0.flows.forEach(function(x,i){var b=h("button",{type:"button",text:L(x.t),"aria-pressed":i===0});b.onclick=function(){flow=i;[].forEach.call(fc.children,function(y){y.setAttribute("aria-pressed",y===b)});term.load(steps())};fc.appendChild(b)});sec.appendChild(fc)}
- sec.appendChild(g);var a=h("a",{href:"#play",text:L(["Carry on with this in the playground","Sigue con esto en la zona de práctica"])});a.onclick=function(){if(loadInPlay)loadInPlay(id,flow)};sec.appendChild(h("p",null,a));
+ var lead=h("p",{class:"lead1"}),intro=h("div"),chips=toolChips(),mine=h("div"),g=h("div",{class:"stagebox"}),q=h("div");sec.appendChild(lead);
+ chips.classList.add("herochips");sec.appendChild(chips);
+ if(S0.flows){var fc=h("div",{class:"filter",role:"group","aria-label":"Choose a job"});S0.flows.forEach(function(x,i){var b=h("button",{type:"button",text:L(x.t),"aria-pressed":i===0});b.onclick=function(){flow=i;[].forEach.call(fc.children,function(y){y.setAttribute("aria-pressed",y===b)});term.load(steps())};fc.appendChild(b)});sec.appendChild(fc)}
+ sec.appendChild(g);var a=h("a",{href:"#play",text:L(["Carry on with this in the playground","Sigue con esto en la zona de práctica"])});a.onclick=function(){if(loadInPlay)loadInPlay(id,flow)};sec.appendChild(h("p",{class:"fine"},"Type each message yourself or have it typed for you. You can go off script at any time. ",a,"."));
+ sec.appendChild(h("h3",{text:"What to know"}));sec.appendChild(intro);sec.appendChild(mine);
  sec.appendChild(h("h3",{text:L(LT.quiz)}));sec.appendChild(q);
  sec.appendChild(h("div",{class:"mark"},h("button",{type:"button","data-mark":sec.id})));
  function steps(){return S0.flows?S0.flows[flow].g(tool()):S0.g(tool())}
  var term=makeTerm(g);
- function draw(){var t=tool();intro.textContent="";S0.p.forEach(function(p){intro.appendChild(h("p",{text:fill(L(p))}))});
+ function draw(){var t=tool();lead.textContent=LEAD[id];intro.textContent="";S0.p.forEach(function(p){intro.appendChild(h("p",{text:fill(L(p))}))});
   mine.textContent="";var tb=S0.use.length?conRows(S0.use):null;if(S0.note||tb)mine.appendChild(h("h3",{text:fill(L(LT.inTool))}));if(S0.note)mine.appendChild(h("p",{text:L(S0.note[toolKey()])}));if(tb)mine.appendChild(tb);if(S0.keys&&toolKey()!=="codex")mine.appendChild(h("p",{class:"fine",text:L(S0.keys)}));
   term.load(steps());quiz(q,S0.q)}
  draw();onTool.push(draw)});
@@ -1667,7 +1703,7 @@ function quiz(box,qs){var i=0,right=0;function show(){box.textContent="";var c=h
 (function(){var box=$("#playbox");if(!box)return;var cur="",curFlow=0;
  var sel=h("select",{id:"playpick"});sel.appendChild(h("option",{value:"",text:L(["Free practice","Práctica libre"])}));$$("[data-lesson]").forEach(function(s){var id=s.getAttribute("data-lesson");if(LESSONS[id].flows)LESSONS[id].flows.forEach(function(x,i){sel.appendChild(h("option",{value:id+":"+i,text:L(x.t)}))});else sel.appendChild(h("option",{value:id,text:titled(id)}))});
  var ul=h("ul",{class:"tasks"}),tl=h("p",{class:"fine","aria-live":"polite"}),free=h("div",null,h("p",null,h("b",{text:L(["Things to try, in any order","Cosas que probar, en cualquier orden"])})),ul,tl),tb=h("div"),sug=h("div",{class:"filter sug",role:"group","aria-label":L(["Suggestions","Sugerencias"])}),sugw=h("div",null,h("p",null,h("b",{text:L(["Need an idea? Pick one, then press Send.","¿Necesitas una idea? Elige una y pulsa Enviar."])})),sug);
- box.appendChild(h("p",{class:"pick-label",text:L(LT.agent)}));box.appendChild(toolChips());box.appendChild(h("label",{class:"pick-label",for:"playpick",text:L(["What to practice","Qué practicar"])}));box.appendChild(sel);box.appendChild(free);box.appendChild(tb);box.appendChild(sugw);
+ var pc=toolChips();pc.classList.add("herochips");tb.className="stagebox";sel.setAttribute("aria-label","What to practice");box.appendChild(h("div",{class:"playrow"},pc,sel));box.appendChild(tb);box.appendChild(sugw);box.appendChild(free);
  function tasks(did){ul.textContent="";var n=0;TASKS.forEach(function(t){var li=h("li",{text:L(t[1])});if(did[t[0]]){li.className="ok";li.setAttribute("aria-label",L(t[1])+L([", done",", hecho"]));n++}ul.appendChild(li)});tl.textContent=n===TASKS.length?L(["All done. You are ready for the real one.","Todo hecho. Ya puedes usar el de verdad."]):n+L([" of "," de "])+TASKS.length+L([" tried"," probadas"])}
  var term=makeTerm(tb,{onTick:tasks});
  function sugs(){sug.textContent="";TASKS.forEach(function(t){var c=tool().c,s=t[2]?L(t[2]):t[0]==="undo"?(c.undo||L(["Undo your last change.","Deshaz tu último cambio."])):c[t[0]];if(!s)return;var b=h("button",{type:"button",text:s});b.onclick=function(){term.put(s)};sug.appendChild(b)})}
@@ -1693,6 +1729,18 @@ function show(){box.textContent="";var c=h("div",{class:"quizbox"});box.appendCh
  c.appendChild(h("h3",{text:L(r[0])}));c.appendChild(h("p",{text:L(r[1])}));if(tags.yes)c.appendChild(h("p",{text:L(["One habit to change first: when you do not understand a request, say no and ask. That lesson is on your list.","Un hábito que cambiar primero: si no entiendes una petición, di que no y pregunta. Esa lección está en tu lista."])}));
  var ol=h("ol",{class:"route"});ids.forEach(function(x){ol.appendChild(h("li",null,h("a",{href:"#"+x,text:nameOf(x)})))});c.appendChild(ol);var b=h("button",{type:"button",class:"btn alt",text:L(LT.again)});b.onclick=function(){i=0;score=0;tags={};show()};c.appendChild(b)}
 show()})();
+
+/* feedback: composed here, sent by the reader. Nothing leaves the page. */
+(function(){var kind="I got confused",page=$("#fb-page"),text=$("#fb-text"),extra=$("#fb-extra"),note=$("#fb-note"),warn=$("#fb-warn"),kinds=[].slice.call($("#fb-kind").children);
+[["home","Front page"]].concat($$("#nav a[href^='#']").map(function(a){return [a.hash.slice(1),a.textContent]})).forEach(function(p){page.appendChild(h("option",{value:p[0],text:p[1]}))});
+function risky(v){return /\b(?:\d[ -]?){12,}\b|\b(sk|pk|ghp|gho|xox[a-z]|AKIA|AIza)[-_A-Za-z0-9]{12,}|\b[A-Za-z0-9_-]{32,}\b|\b(password|passcode|pin|secret|token|api key)\b\s*(is|:|=)/i.test(v)}
+function draw(){var v=text.value.trim(),out="Feedback on Zero to Agent\nAbout: "+kind+"\nPage: "+page.selectedOptions[0].textContent+(extra.checked?"\nSetup: "+tool().name+" on "+(root.getAttribute("data-os")==="win"?"Windows":"Mac"):"")+"\n\n"+(v||"(nothing written yet)");
+ note.textContent=out;warn.hidden=!risky(v);if(!warn.hidden)warn.textContent="This may contain a password, code or account number. Take it out before you send the note.";
+ $("#fb-mail").href="mailto:?subject="+encodeURIComponent("Feedback on Zero to Agent")+"&body="+encodeURIComponent(out)}
+kinds.forEach(function(b){b.onclick=function(){kind=b.textContent;kinds.forEach(function(x){x.setAttribute("aria-pressed",x===b)});draw()}});
+text.oninput=draw;page.onchange=draw;extra.onchange=draw;onTool.push(draw);
+$("#fb-copy").onclick=function(){var b=this;draw();copy(note.textContent,b);setTimeout(function(){b.textContent="Copy my note"},1600)};
+fbFrom=function(id){draw();page.value=id;if(page.selectedIndex<0)page.value="home";draw();var b=$("#fb-back");b.textContent="";if(id!=="home")b.appendChild(h("a",{href:"#"+id,text:"Back to "+nameOf(id)}))};draw()})();
 
 /* Mac / Windows switches beside commands that differ */
 $$(".os-switch").forEach(function(w){w.setAttribute("role","group");w.setAttribute("aria-label",L(["Your computer","Tu ordenador"]));w.appendChild(h("span",{text:L(["Commands for","Comandos para"])}));[["mac","Mac"],["win","Windows"]].forEach(function(o){var b=h("button",{type:"button","data-os-btn":o[0],text:o[1]});w.appendChild(b)})});
