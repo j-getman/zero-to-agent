@@ -220,6 +220,59 @@ h1{font-size:clamp(2.5rem,6.5vw,4.3rem);line-height:1.04;font-weight:800}
 .calm .swatch{background:#fff;color:#000;border:2px solid #000}.calm .swatch b{font-size:2.6rem}.calm .swatch i+i{display:none}
 @media (max-width:760px){.looks{grid-template-columns:1fr}}
 @media print{.finder,.looks button,.card button{display:none}}
+
+/* landing */
+.quick{display:flex;gap:18px}.quick a{text-decoration:none;font-weight:600}
+.landing .shell{display:block;max-width:none}
+.landing .side{display:none}.landing .side.open{display:block}
+.landing main{max-width:none;padding:0;margin:0}
+.landing .pager{display:none}
+.landing main>footer{max-width:1128px;margin:0 auto;padding:24px}
+.in{max-width:1128px;margin:0 auto;padding:0 24px}
+#home h3{margin:0 0 .4em}
+.hero{background:var(--blue);color:#fff;padding:72px 0 80px}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.4rem);line-height:1.02;margin:0 0 24px}
+.hero .lede{color:#e3e6fc;font-size:1.25rem;line-height:1.55;max-width:34em;margin:0 0 28px}
+.hero .assure{color:#c9cff8;font-size:.95rem;margin:16px 0 0}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:0}
+.cta{display:inline-block;background:#f6d743;color:#14161c;font-weight:800;text-decoration:none;border:2px solid #f6d743;border-radius:8px;padding:12px 22px}
+.cta:hover{background:#fff;border-color:#fff}
+.cta.ghost{background:transparent;color:#fff;border-color:#ffffffb0}.cta.ghost:hover{background:#ffffff1f;border-color:#fff}
+.hero :focus-visible{outline-color:#fff}
+.screen{margin:0;background:#12141c;border-radius:12px;box-shadow:14px 14px 0 #f26a2e;font:400 .95rem/1.55 "AHM",ui-monospace,monospace;color:#eceef6}
+#hero-term{padding:22px 22px 8px;min-height:21em}
+#hero-term div{margin:0 0 12px;white-space:pre-wrap}
+#hero-term .you::before{content:"> ";color:#f6d743}
+#hero-term .ask{border:1px solid #f6d743;border-radius:6px;padding:8px 12px;color:#f6d743}
+#hero-term .agent{color:#b9c6ff}
+.screen figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #2e3344;padding:8px 14px 8px 22px;font-size:.8rem;color:#a4abc2}
+.screen button{background:transparent;color:#eceef6;border:1px solid #555c74;border-radius:6px;padding:4px 12px;min-height:32px}
+.band{padding:72px 0}.band.tint{background:var(--tint)}
+.band h2{margin:0 0 12px}.sub{color:var(--soft);font-size:1.15rem;max-width:40em;margin:0 0 36px}
+.made{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.panel{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:22px;box-shadow:12px 12px 0 #f6d743}
+.moves{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);counter-reset:m}
+.moves li{counter-increment:m;border-top:6px solid;padding:16px 20px 0 0}
+.moves li:nth-child(1){border-color:#f26a2e}.moves li:nth-child(2){border-color:#f6d743}.moves li:nth-child(3){border-color:#17634a}.moves li:nth-child(4){border-color:#c9206f}
+.moves h3::before{content:counter(m) ". "}
+.moves p{color:var(--soft);line-height:1.5}
+.path{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}
+.path a{display:grid;grid-template-columns:56px minmax(0,18rem) minmax(0,1fr);gap:16px;align-items:center;padding:16px 8px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.path a:hover{background:var(--tint)}
+.path .n{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
+.path b{font-size:1.2rem}.path a>span:last-child{color:var(--soft)}
+.agents{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.agents li{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:20px;display:flex;flex-direction:column}
+.agents p{color:var(--soft);flex:1;line-height:1.5}
+.in.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px}
+.hero.end{padding:64px 0}.hero.end .in{display:block;text-align:center}.hero.end h2{margin:0 0 24px}.hero.end .ctas{justify-content:center}
+@media (max-width:960px){.hero .in,.made,.in.faq{grid-template-columns:minmax(0,1fr)}.moves,.agents{grid-template-columns:1fr 1fr;gap:20px}}
+@media (max-width:900px){.quick{display:none}}
+@media (max-width:600px){.hero{padding:40px 0 56px}.band{padding:48px 0}.moves,.agents{grid-template-columns:minmax(0,1fr)}.screen{box-shadow:8px 8px 0 #f26a2e}
+.path a{grid-template-columns:48px minmax(0,1fr);gap:2px 12px}.path .n{grid-row:span 2}#hero-term{min-height:28em;font-size:.875rem}}
+@media print{.hero{background:#fff;color:#000;padding:0}.hero .lede,.hero .assure{color:#000}.screen,.ctas,.quick{display:none}.hero .in,.made{display:block}}
+@media (max-width:420px){.top{gap:10px;padding:0 12px}#theme{display:none}.tools{gap:10px}}
 </style>
 </head>
 <body>
@@ -227,7 +280,7 @@ h1{font-size:clamp(2.5rem,6.5vw,4.3rem);line-height:1.04;font-weight:800}
 <header class="top">
 <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="nav">Contents</button>
 <a class="brand" href="#home">Zero to Agent</a>
-<div class="tools"><a id="lang" href="es.html" lang="es" hreflang="es">Español</a><button type="button" class="plain" id="print">Print</button><button type="button" class="plain" id="theme">Light or dark</button></div>
+<div class="tools"><nav class="quick" aria-label="Main"><a href="#try">Lessons</a><a href="#ideas-s">Examples</a><a href="#stuck">Help</a></nav><a id="lang" href="es.html" lang="es" hreflang="es">Español</a><button type="button" class="plain" id="print">Print</button><button type="button" class="plain" id="theme">Light or dark</button></div>
 </header>
 <div class="shell">
 <nav class="side" id="nav" aria-label="Contents">
@@ -256,23 +309,55 @@ h1{font-size:clamp(2.5rem,6.5vw,4.3rem);line-height:1.04;font-weight:800}
 </nav>
 <main id="main" tabindex="-1">
 <section id="home" aria-labelledby="h-home">
-<svg class="art" viewBox="0 0 640 160" aria-hidden="true" focusable="false">
-<rect width="160" height="160" fill="#f26a2e"/><g fill="#14161c"><rect x="34" y="88" width="22" height="40"/><rect x="68" y="60" width="22" height="68"/><rect x="102" y="32" width="22" height="96"/></g>
-<rect x="160" width="160" height="160" fill="#f6d743"/><g fill="none" stroke="#14161c" stroke-width="10"><path d="M192 46l12 12 20-24M192 84l12 12 20-24M192 122l12 12 20-24M240 46h50M240 84h50M240 122h34"/></g>
-<rect x="320" width="160" height="160" fill="#17634a"/><path fill="#f4f1e8" d="M356 28h62l26 26v78h-88z"/><path fill="#17634a" d="M372 70h56v10h-56zM372 92h56v10h-56zM372 114h36v10h-36z"/>
-<rect x="480" width="160" height="160" fill="#c9206f"/><g fill="#ffe1ef"><circle cx="560" cy="80" r="50"/></g><path fill="#c9206f" d="M544 54l44 26-44 26z"/>
-</svg>
-<p class="name">A beginner’s guide</p>
+<div class="hero"><div class="in">
+<div class="pitch">
 <h1 id="h-home">Get real work done with an AI agent</h1>
-<p class="lede">No coding needed. Practice first on this page, then set up the real thing on your Mac or Windows computer.</p>
-<div class="doors">
-<a class="door first" href="#try"><b>Try a pretend session</b><span>About 2 minutes. Nothing to install or pay for.</span></a>
-<a class="door" href="#setup"><b>Set up the real thing</b><span>Step 1 of 6, with commands you can copy.</span></a>
-<a class="door" href="#stuck"><b>I’m stuck</b><span>Pick what you see on your screen.</span></a>
+<p class="lede">A free guide for people who do not code. Practice on this page, then set up the real thing on your Mac or Windows computer.</p>
+<p class="ctas"><a class="cta" href="#try">Try a pretend session</a><a class="cta ghost" href="#setup">Set up the real thing</a></p>
+<p class="assure">No sign-up. This page collects nothing.</p>
 </div>
-<h2>What you will be able to do</h2>
-<ul class="can"><li>Turn a messy spreadsheet or set of notes into something useful</li><li>Build a small app that solves one problem of yours</li><li>Tell when the answer is wrong, and undo a change you did not want</li></ul>
-<p class="fine">This page collects nothing. Your progress stays in your own browser.</p>
+<figure class="screen"><div id="hero-term"></div><figcaption><span>An illustration of a session</span><button type="button" id="hero-replay">Replay</button></figcaption></figure>
+</div></div>
+
+<div class="band"><div class="in">
+<h2>One request can make a tool you use</h2>
+<p class="sub">Type what you need in plain words. Here is the kind of thing that comes back, working right on this page.</p>
+<div class="made"><div><h3>You ask</h3><div id="hero-ask"></div><p><a href="#ideas-s">See more examples</a></p></div>
+<div><h3>You get</h3><div class="demo panel" id="hero-demo"></div></div></div>
+</div></div>
+
+<div class="band tint"><div class="in">
+<h2>You stay in charge</h2>
+<p class="sub">Every job goes through the same four moves.</p>
+<ol class="moves">
+<li><h3>Ask</h3><p>Say the goal and what must not change.</p></li>
+<li><h3>Permit</h3><p>It asks before it changes things. You can say no.</p></li>
+<li><h3>Read the plan</h3><p>Correct it before anything happens.</p></li>
+<li><h3>Check</h3><p>Compare the result with the source.</p></li>
+</ol>
+</div></div>
+
+<div class="band"><div class="in">
+<h2>From first try to first project</h2>
+<p class="sub">Go in order or jump to what you need. Your progress is saved in your browser.</p>
+<ol class="path"><li><a href="#try"><span class="n" aria-hidden="true">0</span><b>Try it safely</b><span>A pretend session inside the page.</span></a></li><li><a href="#setup"><span class="n" aria-hidden="true">1</span><b>Get set up</b><span>Install one agent with commands you copy.</span></a></li><li><a href="#ideas-s"><span class="n" aria-hidden="true">2</span><b>See what is possible</b><span>Examples to borrow.</span></a></li><li><a href="#think"><span class="n" aria-hidden="true">3</span><b>Think it through</b><span>Work out the problem before building.</span></a></li><li><a href="#project"><span class="n" aria-hidden="true">4</span><b>Make it a project</b><span>A few files so nothing gets forgotten.</span></a></li><li><a href="#skills"><span class="n" aria-hidden="true">5</span><b>Use skills</b><span>Save what worked and reuse it.</span></a></li><li><a href="#tracks"><span class="n" aria-hidden="true">6</span><b>Build something</b><span>A spreadsheet, a document or a small app.</span></a></li></ol>
+</div></div>
+
+<div class="band tint"><div class="in">
+<h2>Pick one agent to start</h2>
+<p class="sub">What you learn carries across all four.</p>
+<ul class="agents"><li><h3>Claude Code</h3><p>Paid: a Claude Pro plan or higher.</p><a href="#setup" data-pick="claude" aria-label="See the setup steps: Claude Code">See the setup steps</a></li><li><h3>Codex</h3><p>Paid: ChatGPT Plus or higher.</p><a href="#setup" data-pick="codex" aria-label="See the setup steps: Codex">See the setup steps</a></li><li><h3>Antigravity</h3><p>Free plan with a weekly limit. Needs a Google account.</p><a href="#setup" data-pick="antigravity" aria-label="See the setup steps: Antigravity">See the setup steps</a></li><li><h3>OpenCode</h3><p>Has free models to start with.</p><a href="#setup" data-pick="opencode" aria-label="See the setup steps: OpenCode">See the setup steps</a></li></ul>
+</div></div>
+
+<div class="band"><div class="in faq">
+<h2>Questions people ask first</h2>
+<div><details><summary>Do I need to know how to code?</summary><p>No. You describe what you want in ordinary words. The few commands you type are ready to copy.</p></details><details><summary>Does it cost anything?</summary><p>The guide is free. Some agents need a paid plan, and others have a free option with limits.</p></details><details><summary>What is a terminal?</summary><p>A window where you type instructions to your computer. You can practice in a pretend one before opening yours.</p></details><details><summary>Can it break my computer?</summary><p>An agent can change and delete files, so start in a practice folder with copies and read each permission request.</p></details></div>
+</div></div>
+
+<div class="hero end"><div class="in">
+<h2>Start where nothing can go wrong</h2>
+<p class="ctas"><a class="cta" href="#try">Try a pretend session</a><a class="cta ghost" href="#stuck">I’m stuck</a></p>
+</div></div>
 </section>
 <section id="try" data-step="0" aria-labelledby="h-try">
 <h2 id="h-try">Try it safely</h2>
@@ -544,6 +629,7 @@ function show(id){
  links.forEach(function(a){if(a.hash==="#"+id)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  $("#lang").href=(LANG==="es"?"index.html":"es.html")+(id==="home"?"":"#"+id);
  sections.forEach(function(s){var up=!all&&s.id===id&&id!=="home";[].forEach.call(s.querySelectorAll("h2,h3,h4"),function(t){if(up)t.setAttribute("aria-level",+t.tagName[1]-1);else t.removeAttribute("aria-level")})});
+ root.classList.toggle("landing",!all&&id==="home");
  var p=$("#pager");p.textContent="";var i=order.indexOf(id);
  if(!all){if(i>0)p.appendChild(h("a",{href:"#"+order[i-1],text:L(T.prev)+nameOf(order[i-1])}));if(i<order.length-1)p.appendChild(h("a",{class:"next",href:"#"+order[i+1],text:L(T.next)+nameOf(order[i+1])}))}
  menu(false);
@@ -872,6 +958,24 @@ G.forEach(function(g,i){var c=g[4],tags=h("p",{class:"tags"});GT[i].forEach(func
  if(g[0]){var d=h("details",null,h("summary",{text:L(["Try it here","Probar aquí"])})),box=h("div",{class:"demo"});d.appendChild(box);demos[g[0]](box);body.appendChild(d)}
  var p=h("details",null,h("summary",{text:L(["Read the request","Leer la petición"])}),h("p",{class:"ask-text",text:L(g[3])}));body.appendChild(p);$("#gallery").appendChild(card)});
 
+
+/* landing page */
+demos.split($("#hero-demo"));
+$("#hero-ask").appendChild(cmd(L(G[0][3])));
+$$("[data-pick]").forEach(function(a){a.addEventListener("click",function(){setTool(a.getAttribute("data-pick"),true)})});
+(function(){var box=$("#hero-term"),timers=[];
+ var lines=[["you",["Where did our money go last month? Don’t change the file.","¿En qué se fue el dinero el mes pasado? No cambies el archivo."]],["ask",["May I read spending.csv?  Yes / No","¿Puedo leer spending.csv?  Sí / No"]],["you",["Yes","Sí"]],["agent",["Mostly rent, then groceries. One gym payment appears twice. Want to see it?","Sobre todo alquiler y luego supermercado. Un pago del gimnasio aparece dos veces. ¿Quieres verlo?"]],["you",["Yes, show me both rows.","Sí, enséñame las dos filas."]],["agent",["2026-10-09  Gym  $40.00\n2026-10-09  Gym  $40.00","2026-10-09  Gym  $40.00\n2026-10-09  Gym  $40.00"]]];
+ var els=lines.map(function(l){var d=h("div",{class:l[0],text:L(l[1])});box.appendChild(d);return d});
+ function all(){timers.forEach(clearTimeout);timers=[];els.forEach(function(d,i){d.style.visibility="";d.textContent=L(lines[i][1])})}
+ function play(){all();if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  els.forEach(function(d){d.style.visibility="hidden"});var at=300;
+  els.forEach(function(d,i){var text=L(lines[i][1]);
+   timers.push(setTimeout(function(){d.style.visibility=""},at));
+   if(i===0){for(var c=1;c<=text.length;c++)(function(c){timers.push(setTimeout(function(){d.textContent=text.slice(0,c)},at+c*28))})(c);d.textContent="\u00a0";at+=text.length*28}
+   at+=750})}
+ $("#hero-replay").onclick=play;addEventListener("beforeprint",all);
+ if(!location.hash||location.hash==="#home")play();
+})();
 /* search and filter */
 var gal=$("#gallery"),pick="all",q=h("input",{type:"search",id:"find",placeholder:L(["Try “money”, “photos” or “school”","Prueba «dinero», «fotos» u «ortografía»"])}),chips=h("div",{class:"filter",role:"group","aria-label":L(["Show examples for","Ver ejemplos para"])}),none=h("p",{class:"fine","aria-live":"polite"});
 function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
